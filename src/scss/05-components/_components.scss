@@ -820,3 +820,106 @@
         transform: none;
     }
 }
+// Web component atproto-comments (D16). Sus variables se heredan, así que se
+// configuran aquí con los colores del site en vez de con un style en cada post.
+// El panel de apps (<dialog>) se crea dentro del elemento y también las hereda.
+// :root sube la especificidad: la regla base del componente también usa el
+// selector `atproto-comments` y, al cargarse después, ganaría.
+:root atproto-comments {
+    color-scheme: dark;
+    --atproto-font-family: inherit;
+    --atproto-color-text: var(--color-paper);
+    --atproto-font-size: var(--p-size-s);
+    --atproto-color-muted: color-mix(in oklch, var(--color-paper) 70%, transparent);
+    --atproto-color-border: color-mix(in oklch, var(--color-paper) 25%, transparent);
+    --atproto-color-surface: var(--color-terminal);
+    --atproto-avatar-bg: var(--color-link);
+    --atproto-avatar-color: var(--color-paper);
+
+    // El panel usa Canvas/CanvasText del sistema; el selector con el elemento
+    // gana a la regla del componente, que se carga después
+    .atproto-app-sheet {
+        background: var(--color-deep);
+        color: var(--color-paper);
+        border-top-color: var(--color-link);
+        border-radius: 0;
+    }
+
+    .atproto-app-sheet__header {
+        margin-bottom: 1.5rem;
+        margin-top: .5rem;
+    }
+
+    .atproto-app-sheet__title {
+        font-size: var(--p-size-m);
+    }
+
+    .atproto-app-sheet__app {
+        border-color: var(--color-paper);
+        border-radius: 2.5px;
+        // Un escalón por debajo del tamaño de las listas del site (17 / 19 / 21)
+        font-size: var(--p-size-s);
+        padding: 0.5rem .75rem;
+        transition: .3s ease;
+        &:hover,
+        &:focus-visible {
+            border-color: var(--color-link);
+            background: transparent;
+        }
+    }
+
+    .atproto-app-sheet__arrow {
+        color: var(--color-paper);
+        font-size: var(--p-size-s);
+    }
+
+    .atproto-app-sheet__close {
+        border-color: var(--color-paper);
+        border-radius: 2.5px;
+        background: transparent;
+        color: var(--color-paper);
+        transition: .3s ease;
+        &:hover,
+        &:focus-visible {
+            border-color: var(--color-link);
+            background: transparent;
+        }
+    }
+
+    .atproto-app-sheet__label {
+        font-size: var(--p-size-s);
+        color: var(--color-paper);
+    }
+
+    .atproto-app-sheet__input,
+    .atproto-app-sheet__go {
+        font-size: var(--p-size-s);
+        color: var(--color-paper);
+        border-color: var(--color-paper);
+        border-radius: 2.5px;
+        padding: 0.5rem .75rem;
+        transition: .3s ease;
+        &:hover,
+        &:focus-visible {
+            border-color: var(--color-link);
+            background: transparent;
+        }
+    }
+
+    .atproto-app-sheet__go {
+        padding: 0.5rem .8rem;
+        height: 2.7rem;
+    }
+
+    // Al pasar por encima, subrayado azul como el resto de enlaces del site
+    a.atproto-reply__byline,
+    .atproto-reply__permalink,
+    .atproto-app-btn {
+        text-underline-offset: .15em;
+        &:hover,
+        &:focus-visible {
+            text-decoration-line: underline;
+            text-decoration-color: var(--color-link);
+        }
+    }
+}
