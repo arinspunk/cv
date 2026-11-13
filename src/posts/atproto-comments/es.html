@@ -21,8 +21,8 @@ date: 2026-10-19
           <li>Insertas el componente en tu HTML, apuntando al post mediante su AT URI (<a href="https://github.com/arinspunk/atproto-comments#getting-the-at-uri-of-your-post" target="_blank" rel="noopener" title="Cómo obtener la AT URI de tu post">cómo obtenerla</a>):</li>
         </ol>
 
-        <pre class="c-post__prompt c-post__prompt--scroll"><button class="c-post__copy-btn" aria-label="Copiar código"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff" viewBox="0 -960 960 960"><path d="M362.31-260q-27.01 0-45.66-18.65T298-324.31v-455.38q0-27.01 18.65-45.66T362.31-844h359.38q27.01 0 45.66 18.65T786-779.69v455.38q0 27.01-18.65 45.66T721.69-260zm0-52h359.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-455.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H362.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v455.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85m-124 176q-27.01 0-45.66-18.65T174-200.31v-507.38h52v507.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h411.38v52zM350-312v-480z"/></svg></button><code class="c-post__prompt-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atproto-comments@1/dist/atproto-comments.css"&gt;
-&lt;script type="module" src="https://cdn.jsdelivr.net/npm/atproto-comments@1/dist/index.js"&gt;&lt;/script&gt;
+        <pre class="c-post__prompt c-post__prompt--scroll"><button class="c-post__copy-btn" aria-label="Copiar código"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff" viewBox="0 -960 960 960"><path d="M362.31-260q-27.01 0-45.66-18.65T298-324.31v-455.38q0-27.01 18.65-45.66T362.31-844h359.38q27.01 0 45.66 18.65T786-779.69v455.38q0 27.01-18.65 45.66T721.69-260zm0-52h359.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-455.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H362.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v455.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85m-124 176q-27.01 0-45.66-18.65T174-200.31v-507.38h52v507.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85h411.38v52zM350-312v-480z"/></svg></button><code class="c-post__prompt-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atproto-comments@2/dist/atproto-comments.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/atproto-comments@2/dist/index.js"&gt;&lt;/script&gt;
 &lt;atproto-comments thread-uri="at://did:plc:xxxx/app.bsky.feed.post/yyyy"&gt;&lt;/atproto-comments&gt;</code></pre>
 
         <p>Y listo: las respuestas a ese post aparecen como comentarios en tu artículo. Además, si un visitante con cuenta en el AT Protocol quiere comentar, elige su app y se le redirige al post.</p>
@@ -82,6 +82,6 @@ date: 2026-10-19
 
         <atproto-comments
           thread-uri="at://did:plc:myufvpeutlocqv3tpnzsvwoe/app.bsky.feed.post/3mysat3y3wc2x"
-          strings='{"comment":"Comentar","reply":"Responder","replyTo":"Responder a {name}","otherApp":"Otra app","invalidDomain":"Dominio no válido","error":"No se han podido cargar los comentarios.","viewMore":"Ver más respuestas","go":"Abrir","unknownAuthor":"Desconocido","now":"ahora","months":"mes"}'
+          strings='{"comment":"Comentar","reply":"Responder","replyTo":"Responder a {name}","otherApp":"Otra app","invalidDomain":"Dominio no válido","error":"No se han podido cargar los comentarios.","viewMore":"Ver más respuestas","go":"Abrir","unknownAuthor":"Desconocido","commentIn":"Comentar en…","replyIn":"Responder a {name} en…","close":"Cerrar","lastUsed":"Última usada","now":"ahora","months":"mes"}'
           style="color-scheme: dark; --atproto-font-family: inherit; --atproto-font-size: 1rem; --atproto-color-muted: oklch(70% 0 0); --atproto-color-border: oklch(40% 0 0); --atproto-color-surface: #1c1c3d;"
         ></atproto-comments>
