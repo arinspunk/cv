@@ -26,4 +26,4 @@
 - [x] 4.4 Ejecutar `deno task compare` contra `pre-lume`; verificar que termina con 0 URLs ausentes y que su salida coincide con la guardada en 1.1 (las 229 diferencias previas de los 3 posts `atproto-comments` más la corrección de D6, ver D5)
 - [x] 4.5 Comprobar en `deno task serve` un post con código, uno con CodePen, uno con gist, `atproto-comments` y `resarcimiento`: el botón de copiar copia, los embeds cargan, los comentarios se muestran (y `atproto-comments` no está dentro de un `<p>`), el separador se ve como antes y la descarga «como markdown» funciona
 - [x] 4.6 Hacer un solo commit con los `.md`, el borrado de los `.html`, los ajustes de `_config.ts` y el script; verificar con `git show --stat` que no incluye nada más
-- [ ] 4.7 Sincronizar el delta de `blog-posts` con `openspec/specs/blog-posts/spec.md` y archivar el cambio; verificar que el spec principal recoge los dos requisitos modificados
+- [x] 4.7 Sincronizar el delta de `blog-posts` con `openspec/specs/blog-posts/spec.md` y archivar el cambio; verificar que el spec principal recoge los dos requisitos modificados

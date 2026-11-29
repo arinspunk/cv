@@ -81,11 +81,19 @@ Las tablas del cuerpo SHALL llevar la clase `c-post__table` y los encabezados de
 - **THEN** se genera `<h3 id="dev-mode-mcp-server">`
 
 ### Requirement: HTML y clases puntuales en Markdown
-Un post SHALL poder incluir HTML en línea (p. ej. embeds de CodePen o `figure` con `figcaption`) y añadir clases a un elemento con la sintaxis `{.clase}`; ambos se publican tal cual.
+Un post SHALL poder incluir HTML en línea (p. ej. embeds de CodePen o `figure` con `figcaption`) y añadir clases, un `id` o atributos a un elemento con la sintaxis de atributos (`{.clase}`, `{#id}`, `{width=655}`); todo ello se publica tal cual.
 
 #### Scenario: Embed en línea
 - **WHEN** un post contiene un `iframe` con clase `c-post__body-iframe`
 - **THEN** la página publicada contiene ese iframe sin alterar
+
+#### Scenario: Atributos en una imagen
+- **WHEN** un post contiene `![Theodore pensando](/img/x.jpg){width=655}`
+- **THEN** el `img` publicado tiene `width="655"`, además de lo que le añada el build
+
+#### Scenario: Id explícito en un encabezado
+- **WHEN** un post contiene `## Notas {#notas}`
+- **THEN** se genera `<h2 id="notas">` y el build no le asigna otro `id`
 
 ### Requirement: Comentarios del AT Protocol
 Un post SHALL poder mostrar comentarios del AT Protocol incluyendo en su cuerpo el elemento `<atproto-comments>`, sin declarar nada más. El build SHALL añadir el CSS y el JS del componente, servidos desde el propio sitio, solo a los posts que contienen el elemento.
@@ -112,11 +120,23 @@ Cada idioma SHALL tener su índice del blog con todos los posts de ese idioma, o
 - **AND** no aparece en los índices de los otros idiomas
 
 ### Requirement: Posts antiguos migrados
-Los 48 posts existentes SHALL conservar su contenido y presentación tras la migración. Los elementos estándar cuyo marcado estaba incompleto (bloques de código sin botón, encabezados sin `id`, enlaces externos sin `target`, tablas sin clase) lo completan, y las fechas inconsistentes se corrigen.
+Los 48 posts existentes SHALL tener su fuente en Markdown y conservar su contenido y presentación. Solo lo que Markdown no expresa (epígrafes, embeds, scripts de terceros, separadores, notas) queda como HTML en línea, sin las clases que añade el build. Los elementos estándar cuyo marcado estaba incompleto (bloques de código sin botón, encabezados sin `id`, enlaces externos sin `target`, tablas sin clase) lo completan, y las fechas inconsistentes se corrigen.
 
 #### Scenario: Post antiguo
 - **WHEN** se genera un post migrado
-- **THEN** su cuerpo es equivalente al publicado antes de la migración, salvo las diferencias esperadas
+- **THEN** su cuerpo es equivalente al publicado antes de la migración a Lume (etiqueta `pre-lume`), salvo las diferencias esperadas
+
+#### Scenario: Fuente en Markdown
+- **WHEN** se revisa `src/posts/`
+- **THEN** cada post existente es un fichero `<lang>.md` y no queda ningún `<lang>.html` de post
+
+#### Scenario: Sin marcado de componentes en la fuente
+- **WHEN** se busca en los `.md` de los posts
+- **THEN** no aparecen `c-post__prompt`, `c-post__prompt-code`, `c-post__copy-btn` ni `c-post__body-img` en imágenes Markdown, ni el SVG del botón de copiar
+
+#### Scenario: Misma salida que antes de pasar a Markdown
+- **WHEN** se compara el sitio generado tras la migración con el generado justo antes, a partir de los `.html`
+- **THEN** no hay diferencias en ninguna página, salvo las declaradas una a una en el diseño del cambio
 
 #### Scenario: Fecha común a las traducciones
 - **WHEN** se migra un post con tres traducciones
