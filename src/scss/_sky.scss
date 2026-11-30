@@ -1,0 +1,72 @@
+// Cielo: sol y luna en las columnas 1–5, fijo en pantalla. El borde inferior de
+// la ventana es el horizonte: cada astro sube en vertical hasta su altura
+// (0 = horizonte, 1 = arriba del área). Lo mueve js/cielo.js.
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 25;                       // por encima de la cabecera: el sol puede pasar por delante
+  pointer-events: none;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.sky__area {
+  grid-column: 1 / 6;
+  position: relative;
+  container-type: inline-size;
+}
+.sky__stage { position: absolute; inset: 0; overflow: hidden; }
+.sky__body {
+  position: absolute;
+  --astro-size: min(10.5rem, 30cqi); // 168 px, o menos si el área es estrecha
+  left: 50%;
+  bottom: calc(var(--alt, -1) * (100% - var(--astro-size) / 2));
+  width: var(--astro-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, 50%);   // el centro del astro marca su altura
+  transition: bottom 1s ease;
+}
+.sky__body--sun {
+  z-index: 2;
+  border-radius: 50%;
+  background: var(--sun);
+  transition: bottom 1s ease, background-color 1.5s linear;
+}
+.sky__body--moon { z-index: 1; transition: bottom 1s ease, opacity .6s ease; }
+.sky__body--moon.is-behind-sun { opacity: 0; }
+.sky__body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.moon-dark { fill: var(--ink); opacity: .04; transition: fill 1.5s linear; }
+.moon-lit  { fill: var(--moon-lit); transition: fill 1.5s linear; }
+
+.sky__info {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  pointer-events: auto;
+  transition: opacity .3s ease, visibility .3s;
+}
+.sky__info p { white-space: pre; }
+.sky__toggle {
+  margin-left: 2ch;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sky__details { margin-bottom: var(--bl); }
+
+// Mientras el pie se ve en pantalla (js/pie.js), se oculta el panel
+.is-footer-visible .sky__info { opacity: 0; visibility: hidden; }
+
+@media (max-width: 900px) {
+  .sky { display: none; }
+}

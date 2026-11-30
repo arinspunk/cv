@@ -1,0 +1,53 @@
+// Bloques de código (D6): caja con cabecera (lenguaje + copiar) y código desplazable
+
+.code {
+  padding: var(--bl) 1ch;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--code-ink);            // todo el texto de la caja, incluida la cabecera
+}
+.code__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  margin-bottom: var(--bl);
+  position: relative;
+  top: var(--nudge-codehead);
+}
+.code__copy {
+  margin-left: auto;                 // a la derecha aunque no haya lenguaje
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.code__copy:hover { text-decoration: none; }
+.code pre {
+  font: inherit;
+  line-height: var(--line);
+  overflow-x: auto;                  // desplazar en vez de cortar
+  padding: 0 1ch var(--bl) 0;        // 16 abajo: la barra de scroll va en este hueco
+  // La barra de scroll ocupa alto; --sb es su alto real (lo mide js/codigo.js)
+  // y el margen negativo lo descuenta para no salir de la baseline
+  margin-bottom: calc(-1 * var(--sb, 0px));
+  position: relative;
+  top: var(--nudge-code);
+}
+.code pre code { font: inherit; }
+
+// Barra de scroll fina (código y tablas)
+.code pre::-webkit-scrollbar,
+.table::-webkit-scrollbar       { height: 4px; }
+.code pre::-webkit-scrollbar-track,
+.table::-webkit-scrollbar-track { background: transparent; }
+.code pre::-webkit-scrollbar-thumb,
+.table::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 2px; }
+@supports not selector(::-webkit-scrollbar) {
+  .code pre, .table { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+}

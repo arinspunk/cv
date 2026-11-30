@@ -1,0 +1,41 @@
+// Cabecera fija de 52 px. Sólida por defecto; js/cabecera.js la hace
+// transparente arriba del todo, la esconde al bajar y la muestra al subir.
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header-h);
+  padding-inline: max(var(--margin), calc((100% - var(--max)) / 2 + var(--margin)));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  line-height: var(--line);
+  background-color: var(--header-bg);
+  transition: transform .3s ease, background-color .3s ease, color 1.5s linear;
+}
+.site-header.is-top    { background-color: transparent; }
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header > * { position: relative; top: var(--nudge-header); }
+.site-header a { text-decoration: none; }
+.site-header a:hover,
+.site-header a[aria-current] { text-decoration: underline; }
+.site-header a[aria-current]:hover { text-decoration: none; }
+.site-header .logo  { grid-column: 1 / 6; }
+.site-header nav    { grid-column: 6 / 12; }
+.site-header nav a  { margin-right: 2ch; }
+.site-header .langs {
+  grid-column: 12 / 13;
+  justify-self: end;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+  top: var(--nudge-langs);
+}
+
+@media (max-width: 900px) {
+  .site-header { --cols: 4; }
+  .site-header .logo  { grid-column: 1 / 2; }
+  .site-header nav    { grid-column: 2 / 4; }
+  .site-header .langs { grid-column: 4 / 5; }
+}

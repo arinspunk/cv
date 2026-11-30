@@ -5,8 +5,7 @@
   "tasks": {
     "lume": "deno run -A lume/cli.ts",
     "build": "deno task lume",
-    "serve": "deno task lume -s",
-    "compare": "deno run --allow-read --allow-write --allow-run=git --allow-env --allow-net scripts/compare.ts"
+    "serve": "deno task lume -s"
   },
   "compilerOptions": {
     "types": [

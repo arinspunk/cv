@@ -20,7 +20,7 @@ date: 2024-02-12
 
 Nuestra tecnología, desde las primeras y rudimentarias herramientas, es principalmente de tipo sustractivo. Esto significa que para construir un objeto, quitamos material de una porción inicial de materia prima hasta obtener la forma deseada.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/bifaces-pedra.gif" alt="flechas de sílex">
 					<figcaption>Bifaces de piedra</figcaption>
 				</figure>
@@ -39,7 +39,7 @@ La simetría es fundamental a la hora de producir piezas de forma sustractiva, y
 
 Entonces, ¿por qué no seguir diseñando objetos simétricos\[<a id="termo-1" href="#nota-1">1</a>\] y aprovechar la reducción/simplificación en la fabricación mediante la fabricación? Porque la asimetría abre una nueva puerta: diseñar/producir como lo hace la naturaleza.
 
-<figure class="figure-img">
+<figure>
 					<img src="../img/raiz.jpeg" alt="células vegetais vistas com microscópio">
 					<figcaption>
 						Raíz de una lenteja creciendo en la Estación Internacional. <a href="https://www.esa.int/ESA_Multimedia/Images/2016/01/Plant_gravity" target="_blank" rel="noopener" title="Más info en el site de la ESA (en)">ESA/Université Blaise Pascal</a>
@@ -50,7 +50,7 @@ En la naturaleza, nada es realmente simétrico\[<a id="termo-2" href="#nota-2">2
 
 Por eso, replicar piezas simétricas con una impresora 3D, solo porque es más fácil y barato, es un error. Para aprovechar toda la potencialidad que esta nueva tecnología nos ofrece, debemos dejar de pensar como lo hicimos hasta ahora y comenzar a diseñar como lo hace la naturaleza, de manera orgánica y asimétrica.
 
-<figure class="figure-img">
+<figure>
 					<img src="../img/cadeira-celular.jpeg" alt="Sofá de estructura orgánica">
 					<figcaption>
 						3D printed soft seat by <a href="https://www.lilianvandaal.com/biomimicry-3d-printed-soft-seat" target="_blank" rel="noopener" title="la silla en la web de Lilian (en)">Lilian van Daal</a>

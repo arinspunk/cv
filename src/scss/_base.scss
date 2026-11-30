@@ -1,0 +1,22 @@
+// Base
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  font-size: 100%;                   // 16 px: respeta el tamaño elegido por el usuario
+  scroll-padding-top: var(--header-h); // los anclajes no quedan tapados por la cabecera
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-text);
+  line-height: var(--lh-body);
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 1.5s linear, color 1.5s linear;
+}
+
+img { max-width: 100%; }

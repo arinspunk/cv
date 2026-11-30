@@ -8,7 +8,7 @@ image: /img/bicentennial-man-og.jpg
 date: 2025-10-13
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../../img/bicentennial-man.jpg" alt="Cena do filme O Homem Bicentenário: um homem trabalha em um laptop enquanto dois robôs humanoides dourados observam atentamente por cima de seus ombros" width="768" loading="lazy">
 					<figcaption>Andrew, Galatea e Rupert Burns trabalhando juntos</figcaption>
 				</figure>

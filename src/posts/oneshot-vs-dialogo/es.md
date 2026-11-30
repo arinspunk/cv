@@ -8,7 +8,7 @@ image: /img/bicentennial-man-og.jpg
 date: 2025-10-13
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../img/bicentennial-man.jpg" alt="Escena de la película Bicentennial Man: un hombre trabaja en un portátil mientras dos robots humanoides dorados observan atentamente por encima de sus hombros" width="768" loading="lazy">
 					<figcaption>Andrew, Galatea y Rupert Burns trabajando juntos</figcaption>
 				</figure>

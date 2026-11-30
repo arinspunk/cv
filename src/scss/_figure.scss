@@ -1,0 +1,16 @@
+// Imágenes: alto redondeado a la baseline (D6)
+
+figure { container-type: inline-size; }
+figure img {
+  display: block;
+  width: 100%;
+  // alto según la proporción real (--ratio, la pone el build), redondeado a 16
+  // paréntesis: --ratio vale «W / H» (lo pone el build) y sin ellos sería 100cqi / W / H
+  height: round(nearest, calc(100cqi / (var(--ratio, 1.5))), var(--bl));
+  object-fit: cover;
+  background: #222;
+}
+figure img + figcaption {
+  margin-top: var(--bl);             // 16 px entre la imagen y el pie
+  text-align: right;
+}

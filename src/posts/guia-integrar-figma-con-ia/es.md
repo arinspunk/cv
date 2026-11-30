@@ -29,15 +29,11 @@ Equipos multidisciplinarios que buscan reducir la fricción en el handoff entre 
 
 ## Herramientas
 
-<div class="c-post__table">
-
 | Herramienta | Funcionalidad | Uso recomendado | Equipo objetivo | Entorno de uso |
 | --- | --- | --- | --- | --- |
 | [API de Figma](#api-figma "API de Figma") | Análisis de diseños + generación de código | Integración de Figma en flujos de trabajo de agentes IA | Equipos de backend que desarrollan flujos de trabajo de agentes IA | ADK, Crew AI, LangGraph, etc. |
 | [Dev Mode MCP Server](#dev-mode-mcp-server "Dev Mode MCP Server") | Análisis de diseños + generación de código | Generación de código a partir de diseños en Figma | Equipos de frontend | Cursor, VS Code + Github Copilot, Windsurf, Claude Code, etc. |
 | [Claude Talk to Figma MCP](#claude-talk-to-figma-mcp "Claude Talk to Figma MCP") | Análisis y modificación de diseños | Tests de usuarios (sintéticos), auditorías de accesibilidad y SEO, y modificación de diseños | Equipos de UX/UI | Claude |
-
-</div>
 
 ### API de Figma {#api-figma}
 

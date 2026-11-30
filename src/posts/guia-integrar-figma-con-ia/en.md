@@ -29,15 +29,11 @@ Multidisciplinary teams looking to reduce friction in the design-to-development 
 
 ## Tools
 
-<div class="c-post__table">
-
 | Tool | Functionality | Recommended Use | Target Team | Usage Environment |
 | --- | --- | --- | --- | --- |
 | [Figma API](#figma-api "Figma API") | Design analysis + code generation | Integration of Figma in AI agent workflows | Backend teams developing AI agent workflows | ADK, Crew AI, LangGraph, etc. |
 | [Dev Mode MCP Server](#dev-mode-mcp-server "Dev Mode MCP Server") | Design analysis + code generation | Code generation from Figma designs | Frontend teams | Cursor, VS Code + Github Copilot, Windsurf, Claude Code, etc. |
 | [Claude Talk to Figma MCP](#claude-talk-to-figma-mcp "Claude Talk to Figma MCP") | Design analysis and modification | User tests (synthetic), accessibility and SEO audits, and design modification | UX/UI teams | Claude |
-
-</div>
 
 ### Figma API
 

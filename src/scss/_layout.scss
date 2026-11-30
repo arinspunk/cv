@@ -1,0 +1,28 @@
+// Layout: 12 columnas, texto en la 6–11
+
+.layout {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-content: start;
+  // Alto mínimo: la ventana menos cabecera y pie, redondeado a la rejilla, para
+  // que el pie empiece en la rejilla aunque la página sea más corta que la ventana.
+  // Se redondea lo que hay después del margen bajo la cabecera, que es lo que
+  // ocupa el contenido normal (ver .content).
+  min-height: calc(round(down, 100vh - var(--header-h) * 2 - var(--after-header), var(--bl)) + var(--after-header));
+}
+
+.content {
+  grid-column: 6 / 12;               // 6 columnas ≈ 61 caracteres
+  min-width: 0;                      // que el código largo no ensanche la columna
+  // 12 + 96 = 108 px: el h1 empieza en 160 (10 × 16)
+  padding-block: calc(var(--after-header) + var(--line) * 3) calc(var(--line) * 4);
+}
+
+@media (max-width: 900px) {
+  .layout { --cols: 4; }
+  .content { grid-column: 1 / -1; }
+}

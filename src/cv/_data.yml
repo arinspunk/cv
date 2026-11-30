@@ -1,3 +1,5 @@
 layout: layouts/cv.vto
 variant: cv
 id: cv
+# Vento antes que Markdown, solo en el CV, para el año de las etapas abiertas (D8)
+templateEngine: [vento, md]

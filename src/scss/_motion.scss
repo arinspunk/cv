@@ -1,0 +1,15 @@
+// Movimiento reducido: todo cambia de estado sin animar (D4)
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .site-header,
+  .site-footer,
+  .sky__body,
+  .sky__body--sun,
+  .sky__body--moon,
+  .moon-dark,
+  .moon-lit,
+  .sky__info {
+    transition: none;
+  }
+}

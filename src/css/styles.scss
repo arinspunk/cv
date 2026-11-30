@@ -1,2 +1,16 @@
-// Punto de entrada de Sass: publica /css/styles.css (D11)
-@import "../scss/index";
+// Punto de entrada de Sass: publica /css/styles.css (D1)
+@use "../scss/fonts";
+@use "../scss/settings";
+@use "../scss/base";
+@use "../scss/text";
+@use "../scss/prose";
+@use "../scss/code";
+@use "../scss/figure";
+@use "../scss/table";
+@use "../scss/layout";
+@use "../scss/header";
+@use "../scss/footer";
+@use "../scss/sky";
+@use "../scss/blog-list";
+@use "../scss/grid-overlay";
+@use "../scss/motion";

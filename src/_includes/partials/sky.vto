@@ -1,0 +1,20 @@
+	<!-- Cielo: columnas 1–5, fijo en pantalla. El borde inferior de la ventana es el horizonte (js/cielo.js) -->
+	<div class="sky">
+		<div class="sky__area">
+			<div class="sky__stage" aria-hidden="true">
+				<div class="sky__body sky__body--sun" id="sun"></div>
+				<div class="sky__body sky__body--moon" id="moon">
+					<svg viewBox="-50 -50 100 100"><g id="moonDisc"><circle r="50" class="moon-dark"/><path id="moonLit" class="moon-lit"/></g></svg>
+				</div>
+			</div>
+			<div class="sky__info" hidden>
+				<div class="sky__details" id="skyDetails" hidden>
+					<p id="skySun"></p>
+					<p id="skyMoon"></p>
+					<p id="skyPhase"></p>
+				</div>
+				<p id="skyTime">--:--</p>
+				<p><span id="skyPlace">—</span><button class="sky__toggle" id="skyToggle" type="button" aria-expanded="false" aria-controls="skyDetails">[+]</button></p>
+			</div>
+		</div>
+	</div>

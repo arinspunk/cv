@@ -1,6 +1,7 @@
 {{- set t = i18n[lang] -}}
+{{- set novela = type === "post" || id === "blog-index" -}}
 <!DOCTYPE html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}"{{ if novela }} class="body-novela"{{ /if }}>
 <head>
 
 {{ include "partials/head-metas.vto" }}
@@ -12,37 +13,39 @@
 	<link rel="manifest" href="/img/icons/site.webmanifest">
 	<link rel="mask-icon" href="/img/icons/safari-pinned-tab.svg" color="#0000ff">
 	<meta name="msapplication-TileColor" content="#da532c">
-	<meta name="theme-color" content="#00000B">
+	<meta name="theme-color" content="#000118">
 
-	<!-- CSS -->
-	{{- if type === "post" }}
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+	<!-- Fuentes y CSS -->
+	<link rel="preload" href="/fonts/commit-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+	{{- if novela }}
+	<link rel="preload" href="/fonts/novela-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
 	{{- /if }}
 	<link href="/css/styles.css" rel="stylesheet">
 	{{- if it.feed }}
 	<link rel="alternate" type="application/rss+xml" title="{{ fullTitle ?? `${title} - ${site.author}` }}" href="{{ feed }}">
 	{{- /if }}
 
-</head>
-<body class="body{{ if variant === 'blog' }} blog{{ /if }}">
+	<!-- JavaScript -->
+	<script src="/js/vendor/suncalc.js" defer></script>
+	<script src="/js/cielo.js" defer></script>
+	<script src="/js/cabecera.js" defer></script>
+	<script src="/js/pie.js" defer></script>
+	<script src="/js/rejilla.js" defer></script>
 
-	<article{{ if type === "post" }} class="c-post"{{ /if }}>
+</head>
+<body>
 
 {{ include "partials/header.vto" }}
 
+{{ include "partials/sky.vto" }}
+
+	<div class="layout">
 {{ content }}
+	</div>
 
 {{ include "partials/footer.vto" }}
 
-	</article>
-
-	<!-- JavaScript -->
-	{{- if type === "post" }}
-	<script src="/js/markdown-converter.js"></script>
-	{{- /if }}
-	<script src="/js/application.min.js" defer></script>
+	<div class="cols-overlay" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 </body>
 </html>

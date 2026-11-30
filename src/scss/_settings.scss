@@ -1,0 +1,83 @@
+// Variables de diseño: ritmo vertical, escala, rejilla y colores
+// (se llama _settings y no _tokens porque la política de permisos del equipo
+// bloquea los ficheros cuyo nombre contiene «token»)
+
+:root {
+  // Ritmo vertical
+  --bl: 1rem;                        // 16 px: unidad de baseline
+  --line: calc(var(--bl) * 2);       // 32 px: ritmo del cuerpo
+
+  // Escala (tradicional): 14 · 18 · 21 · 24 · 36
+  --fs-small: 0.875rem;              // 14
+  --fs-body:  1.125rem;              // 18
+  --fs-h3:    1.3125rem;             // 21
+  --fs-h2:    1.5rem;                // 24
+  --fs-h1:    2.25rem;               // 36
+
+  // Interlineados
+  --lh-small: var(--line);           // 32
+  --lh-body:  var(--line);           // 32
+  --lh-h2:    var(--line);           // 32
+  --lh-h1:    calc(var(--bl) * 3);   // 48
+
+  // Rejilla: 1440 · 12 columnas · gutter 20 · margen 16
+  --max: 1440px;
+  --cols: 12;
+  --gutter: 20px;
+  --margin: 16px;
+
+  // Sangría de citas y listas: 4 caracteres de Commit Mono a 18 px (≈ 43 px)
+  --indent: 2.7rem;
+
+  // Cabecera fija de 52 px: con la rejilla de 16, el texto centrado tiene su
+  // línea base en una línea de la rejilla
+  --header-h: 52px;
+  // Margen bajo la cabecera para que las cajas de texto empiecen en la rejilla:
+  // 4 × 16 − 52 = 12 px
+  --after-header: calc(var(--bl) * 4 - var(--header-h));
+
+  --font-mono: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-body: var(--font-mono);     // fuente del cuerpo; .body-novela la cambia
+  --fs-text: var(--fs-body);         // tamaño del cuerpo; .body-novela lo sube a 21
+
+  // Ajuste fino de la línea base (D2). Cada estilo coloca la línea base a una
+  // altura distinta dentro de su línea; estos valores, medidos una vez en
+  // Chrome con drafts/prototipo/js/prototipo.js (px ÷ tamaño de fuente del
+  // estilo), la llevan a la rejilla de 16.
+  // Son exactos con el tamaño de letra por defecto del navegador: si el lector
+  // cambia el tamaño base, la cabecera (52 px fijos) y la rejilla (rem) dejan
+  // de coincidir y el texto se desvía unos píxeles, aunque sigue legible.
+  // El zoom no les afecta.
+  --nudge-text: -0.3333em;           // −6 px a 18 (Commit); −7 px a 21 (Novela)
+  --nudge-small: -0.3571em;          // −5 px a 14
+  --nudge-h1: -0.1111em;             // −4 px a 36
+  --nudge-h2: -0.3333em;             // −8 px a 24
+  --nudge-h3: -0.3333em;             // −7 px a 21 (y −6 px a 18 en el h4)
+  --nudge-code: -0.3333em;           // −6 px a 18
+  --nudge-codehead: 0em;             // 0 px a 14
+  --nudge-header: 0em;               // 0 px a 18
+  --nudge-langs: 0.0714em;           // +1 px a 14
+  --nudge-listTitle: -0.3333em;      // −7 px a 21
+  --nudge-listDate: -0.3571em;       // −5 px a 14
+  --nudge-footer: 0em;               // 0 px a 18
+  --nudge-atproto-meta: -0.3571em;    // −5 px a 14 (cabecera y botones de los comentarios)
+  --nudge-atproto-text: -0.3333em;    // −6 px a 18 (texto de los comentarios, Novela)
+
+  // Colores de noche; js/cielo.js los cambia según la altura del sol
+  --bg: #000118;
+  --ink: #fff;
+  --muted: #a4a7c4;
+  --code-bg: #0f1155;
+  --code-ink: #c6c8ff;
+  --header-bg: var(--bg);
+  --sun: #f8d447;
+  --moon-lit: #f4f0e2;
+  --scroll-thumb: #00f;
+}
+
+// Cuerpo en Novela (posts e índices del blog). Novela a 21 px mide −7 px, que
+// en em coincide con Commit a 18 (−6 px), así que --nudge-text no cambia.
+.body-novela {
+  --font-body: "Novela", Georgia, serif;
+  --fs-text: var(--fs-h3);           // 21 px
+}

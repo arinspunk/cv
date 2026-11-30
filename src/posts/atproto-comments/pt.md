@@ -8,7 +8,7 @@ image: /img/leiras-og.jpg
 date: 2026-10-19
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
           <img src="../../img/leiras.jpg" alt="Nuvens, muinhos e leiras fotografados desde o ceu" width="1200" loading="lazy">
           <figcaption>Atmosfera, muinhos e leiras (Thomas Richter)</figcaption>
         </figure>
@@ -62,7 +62,7 @@ No fundo, a ideia é muito semelhante à do RSS e dos blogues: os dados são de 
 
 Se já tens conta no AT Protocol, deixa um comentário aqui em baixo a partir da tua app favorita (Bluesky, Mu, Deer…) e vais vê-lo aparecer. Se não tens, [cria uma conta na Eurosky](https://portal.eurosky.tech/create-account "Create your Eurosky account") e usa-a na app que quiseres. Bem-vinda às redes sociais abertas!
 
-## Comentários {.c-post__body-title}
+## Comentários
 
 <atproto-comments thread-uri="at://did:plc:myufvpeutlocqv3tpnzsvwoe/app.bsky.feed.post/3mysat3y3wc2x">
 </atproto-comments>

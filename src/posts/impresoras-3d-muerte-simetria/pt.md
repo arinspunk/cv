@@ -20,7 +20,7 @@ date: 2024-02-12
 
 A nossa tecnologia, já desde as primeiras e rudimentares ferramentas, é principalmente de tipo subtrativa. O que quer dizer que para construirmos um objecto, tiramos material dumha porçom inicial de matéria prima, até darmos com a forma desejada.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/bifaces-pedra.gif" alt="flechas de sílex">
 					<figcaption>Bifaces de pedra</figcaption>
 				</figure>
@@ -39,7 +39,7 @@ A simetria é fundamental à hora de produzirmos peças de jeito subtrativo, poi
 
 Entom, por quê nom continuar a desenhar objetos simétricos\[<a id="termo-1" href="#nota-1">1</a>\] e aproveitar o abaratamento/simplificaçom da fabricaçom através do fabbing? Porque a assimetria abre umha nova porta: desenhar/produzir coma a natureza desenha/produz.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/raiz.jpeg" alt="células vegetais vistas com microscópio">
 					<figcaption>
 						Raiz dumha lentelha a medrar na Estaçom Internacional. <a href="https://www.esa.int/ESA_Multimedia/Images/2016/01/Plant_gravity" target="_blank" rel="noopener" title="Mais info no site da ESA (en)">ESA/Université Blaise Pascal</a>
@@ -50,7 +50,7 @@ Na natureza nada é realmente simétrico\[<a id="termo-2" href="#nota-2">2</a>\]
 
 Por isso, replicarmos peças simétricas com umha impressora 3D, só polo facto de ser mais doado e barato, é um erro. Para aproveitarmos toda a potencialidade que esta nova tecnologia nos oferece, devemos deixar de pensar como fizemos até agora e começar a desenhar como a natureza o fiz, de jeito orgânico, assimétrico.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/cadeira-celular.jpeg" alt="Sofá de estrutura orgánica">
 					<figcaption>
 						3D printed soft seat by <a href="https://www.lilianvandaal.com/biomimicry-3d-printed-soft-seat" target="_blank" rel="noopener" title="a cadeira no site de Lilian (en)">Lilian van Daal</a>

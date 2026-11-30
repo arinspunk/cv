@@ -14,7 +14,7 @@ El otro día, mientras probaba [el MCP que desarrollé para integrar Figma con C
  —Dile que dibuje un monstruo enfadado.\
  Se lo pedí a Claude y lo dibujó.
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../img/monstruo.png" alt="Un monstruo enfadado dibujado por una IA en Figma" width="768" loading="lazy">
 					<figcaption>Monstruo enfadado dibujado con Figma por Claude Sonnet 3.7</figcaption>
 				</figure>
@@ -23,7 +23,7 @@ Desde hace un tiempo [estoy usando la IA de forma intensiva en mi trabajo](https
 
 Hoy trabajando con Figma + Cursor me acordé de mi hija y le pedí al agente que dibujase un dragón.
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../img/dragon-og.png" alt="Un dragón echando fuego dibujado por una IA en Figma" width="768" loading="lazy">
 					<figcaption>Encantador dragón dibujado con Figma por Claude Sonnet 4</figcaption>
 				</figure>

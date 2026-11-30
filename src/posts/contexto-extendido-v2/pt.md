@@ -8,7 +8,7 @@ image: /img/blade-runner-2049-k-in-rooftop-og.jpg
 date: 2025-10-24
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
           <img src="../../img/blade-runner-2049-k-in-rooftop.jpg" alt="Silhueta de K em Blade Runner 2049 a olhar a cidade de um telhado, simbolizando a arquitetura de conhecimento para agentes de IA" width="1200" loading="lazy">
           <figcaption>Observando a cidade</figcaption>
         </figure>
