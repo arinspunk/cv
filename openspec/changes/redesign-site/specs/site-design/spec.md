@@ -30,7 +30,7 @@ El cuerpo de texto SHALL ir en Novela a 21 px en los posts y en los índices del
 - **THEN** los párrafos se muestran en Commit Mono
 
 ### Requirement: Texto alineado a una baseline de 16 px
-En anchos de 900 px o más y con el tamaño de letra por defecto del navegador, la línea base de cada línea de texto del contenido, la cabecera y el pie SHALL caer en un múltiplo de 16 px, sin ajustes calculados en el navegador. Se exceptúa lo que sigue a los comentarios del AT Protocol, cuyo alto decide el componente.
+En anchos de 900 px o más y con el tamaño de letra por defecto del navegador, la línea base de cada línea de texto del contenido, la cabecera y el pie SHALL caer en un múltiplo de 16 px. El ajuste de cada estilo no se calcula en el navegador; solo los embeds de alto variable (gists) se completan allí hasta la rejilla. Se exceptúa lo que sigue a los comentarios del AT Protocol, cuyo alto decide el componente.
 
 #### Scenario: Comprobación con la rejilla
 - **WHEN** se abre un post, un índice o el CV con `#grid` en la URL, después de cargar las fuentes
@@ -39,6 +39,10 @@ En anchos de 900 px o más y con el tamaño de letra por defecto del navegador, 
 #### Scenario: Página más corta que la ventana
 - **WHEN** se abre con `#grid` una página cuyo contenido no llena la ventana
 - **THEN** el pie queda al final de la ventana y su línea base coincide con una línea de la rejilla
+
+#### Scenario: Gist de GitHub
+- **WHEN** se abre con `#grid` un post con un gist incrustado, después de cargarlo
+- **THEN** el texto que sigue al gist coincide con una línea de la rejilla
 
 #### Scenario: Imágenes en la rejilla
 - **WHEN** un post contiene una imagen de cualquier proporción

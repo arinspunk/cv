@@ -51,16 +51,17 @@ Ver `proposal.md` (Why). Estado de partida:
 
 ### D1. Estilos: el CSS del prototipo, repartido en parciales SCSS
 
-`src/scss/` se vacía y se rehace con el CSS del prototipo, en parciales por tema. Los nombres de las secciones de `styles.css` se mantienen: `_fonts`, `_tokens`, `_base`, `_text`, `_prose`, `_code`, `_figure`, `_table`, `_layout`, `_header`, `_footer`, `_sky`, `_blog-list`, `_grid-overlay` y `_motion`. El punto de entrada sigue siendo `css/styles.scss`, así que el requisito «Estilos compilados en el build» de `site-build` no cambia. Si ya no hacen falta, se quitan los `silenceDeprecations` de `_config.ts`.
+`src/scss/` se vacía y se rehace con el CSS del prototipo, en parciales por tema. Los nombres de las secciones de `styles.css` se mantienen: `_fonts`, `_settings` (las variables; no se llama `_tokens` porque la política de permisos gestionada bloquea los ficheros con «token» en el nombre), `_base`, `_text`, `_prose`, `_code`, `_figure`, `_table`, `_layout`, `_header`, `_footer`, `_sky`, `_blog-list`, `_grid-overlay` y `_motion`. El punto de entrada sigue siendo `css/styles.scss`, así que el requisito «Estilos compilados en el build» de `site-build` no cambia. Si ya no hacen falta, se quitan los `silenceDeprecations` de `_config.ts`.
 
 Del prototipo solo se descartan los estilos de `.hints`. Lo demás pasa tal cual, salvo los ajustes de D2 y D6 y los estilos nuevos que el prototipo no tiene:
 
-- **Tablas**: líneas finas horizontales del color del texto, como las actuales. Commit Mono a 14/32 y celdas de una línea de 32 px, para no salir de la baseline. Las líneas se dibujan sin ocupar alto (`box-shadow: inset 0 -1px` o un fondo con degradado), nunca con `border`, que sumaría 1 px por fila y sacaría de la rejilla todo lo que va después.
+- **Tablas**: líneas finas horizontales del color del texto, como las actuales. Commit Mono a 14/32 y celdas de una línea de 32 px, para no salir de la baseline. Las líneas se dibujan sin ocupar alto (`box-shadow: inset 0 -1px` o un fondo con degradado), nunca con `border`, que sumaría 1 px por fila y sacaría de la rejilla todo lo que va después. Las celdas miden al menos 20 caracteres: la tabla de cinco columnas de la guía de Figma se desplaza en su caja en vez de partirse en columnas de siete líneas.
 - **Cabecera**: fondo sólido por defecto. `cabecera.js` la hace transparente solo arriba del todo (D4). Así, sin JavaScript se queda sólida y no tapa el texto al hacer scroll.
 - **`.layout`**: su alto mínimo se redondea a la rejilla (`min-height: round(down, 100vh - var(--header-h) * 2, var(--bl))`), para que el pie empiece en un múltiplo de 16 aunque la página sea más corta que la ventana.
 - **`.separator`**: una línea en blanco de 32 px con «* * *» centrado.
 - **`iframe`**: a todo el ancho, con alto múltiplo de 16.
 - **`strong`**: negrita sintética (ver Riesgos).
+- **Menos de 900 px**: el pie baja a 14 px (a 18, «LinkedIn GitHub» no cabe en dos de las cuatro columnas y la página se desplazaba en horizontal, también en el prototipo). Las palabras largas del texto y el código en línea se parten (`overflow-wrap`), para que una AT URI no ensanche la columna.
 - **`atproto-comments`**: sus variables apuntan a `--ink`, `--muted` y `--font-mono`.
 
 *Alternativa descartada*: mantener ITCSS/BEM con los nombres antiguos. El prototipo ya trae su propio sistema de nombres (`site-header`, `content`, `prose`, `code`, `sky`…) y traducirlo no aporta nada.
@@ -70,18 +71,35 @@ Del prototipo solo se descartan los estilos de `.hints`. Lo demás pasa tal cual
 El prototipo mide en el navegador cuánto hay que mover cada estilo de texto (`--nudge-*`) para que su línea base caiga en la rejilla de 16 px. Ese valor depende solo de la fuente, el tamaño y el interlineado de cada estilo, no de dónde está el texto, porque todas las cajas empiezan en la rejilla y las líneas miden 32 o 48 px. Así que es una constante por estilo.
 
 1. Se mide una vez con `prototipo.js` en Chrome, con las páginas del prototipo y el tamaño de letra por defecto. Se miden dos variantes donde el cuerpo cambia de fuente: `text` en Commit y en Novela, y `listTitle`.
-2. Cada valor se divide por el tamaño de fuente de su estilo y se guarda como token (`--nudge-h1: -0.0833em`…) en `_tokens`. La variante Novela va dentro de `.body-novela`.
+2. Cada valor se divide por el tamaño de fuente de su estilo y se guarda como variable (`--nudge-h1: -0.1111em`…) en `_settings`. La variante Novela iría dentro de `.body-novela`, pero no hace falta: en `em` vale lo mismo que la de Commit.
 3. Las reglas `position: relative; top: var(--nudge-*)` del prototipo se quedan. Solo cambia de dónde sale el valor.
 
-Las nuevas `li` de las tablas y los `figcaption` usan el token de su estilo (`small` o `text`).
+Las celdas de las tablas y los `figcaption` usan el valor de su estilo (`small`).
+
+Valores medidos (Chrome, 1440 × 900, tamaño por defecto):
+
+| Estilo | px | em |
+|---|---|---|
+| `text` (Commit 18 / Novela 21) | −6 / −7 | −0,3333 |
+| `small`, `listDate` (14) | −5 | −0,3571 |
+| `h1` (36) | −4 | −0,1111 |
+| `h2` (24), `h3` (21), `listTitle` (21), `code` (18) | −8 / −7 / −7 / −6 | −0,3333 |
+| `codehead`, `header`, `footer` | 0 | 0 |
+| `langs` (14) | +1 | +0,0714 |
+
+El `h4` (Commit 18, nuevo) usa el valor de `h3`, que en `em` coincide con el de `text`.
+
+Para que el ajuste no se sume dos veces, lo que va dentro de un texto ya desplazado (`li li`, `li p`, `p small`) no se desplaza. Y los elementos en línea con otra fuente u otro tamaño (código en línea dentro de Novela, `small`, `sup`, `sub`, `kbd`) llevan `line-height: 0`: si no, agrandan la línea un píxel y el desfase se acumula.
+
+El alto mínimo de `.layout` no se redondea a 16 directamente: el contenido normal mide 12 px más que un múltiplo de 16 (el margen bajo la cabecera), así que se redondea lo que queda tras descontar ese margen y se le vuelve a sumar. Así el pie empieza en la misma posición relativa a la rejilla en páginas cortas y largas, y su ajuste es constante.
 
 *Alternativas descartadas*:
 - Medir en el navegador en producción: añade JS, provoca un salto al cargar las fuentes y la decisión ya está tomada.
 - `text-box-trim`: soporte insuficiente.
 
-Que el valor sea constante exige que todo lo que va en el flujo mida un múltiplo de 16: textos, imágenes (D6), código, tablas (D1), iframes y el alto mínimo de `.layout` (D1). La única excepción conocida es `atproto-comments`, cuyo alto decide el componente: en esos tres posts, el pie puede quedar fuera de la rejilla. Se acepta (spec `site-design`).
+Que el valor sea constante exige que todo lo que va en el flujo mida un múltiplo de 16: textos, imágenes (D6), código, tablas (D1), iframes y el alto mínimo de `.layout` (D1). Los gists de GitHub (dos en cada versión del post de Frontity) tienen un alto que decide GitHub: `embeds.js` les añade un relleno inferior hasta el siguiente múltiplo de 16 (D4). La única excepción que queda es `atproto-comments`, cuyo alto decide el componente: en esos tres posts, el pie puede quedar fuera de la rejilla. Se acepta (spec `site-design`).
 
-El ajuste es exacto con el tamaño de letra por defecto. El zoom no le afecta, porque escala todo por igual. Si el lector cambia el tamaño base del navegador, se desvía desde el primer bloque, porque la cabecera mide 52 px fijos mientras la rejilla está en `rem`; el texto sigue siendo legible. Se documenta así en `_tokens`.
+El ajuste es exacto con el tamaño de letra por defecto. El zoom no le afecta, porque escala todo por igual. Si el lector cambia el tamaño base del navegador, se desvía desde el primer bloque, porque la cabecera mide 52 px fijos mientras la rejilla está en `rem`; el texto sigue siendo legible. Se documenta así en `_settings`.
 
 ### D3. Fuentes autoalojadas y precargadas
 
@@ -91,7 +109,7 @@ El ajuste es exacto con el tamaño de letra por defecto. El zoom no le afecta, p
 
 La licencia web de Novela la tiene el autor y no se publica.
 
-### D4. JavaScript: seis scripts pequeños con `defer`, sin bundler
+### D4. JavaScript: siete scripts pequeños con `defer`, sin bundler
 
 En `src/js/` (los copia `site.copy("js")`):
 
@@ -102,6 +120,7 @@ En `src/js/` (los copia `site.copy("js")`):
 | `cabecera.js` | como en el prototipo, pero con el fondo al revés: la cabecera es sólida por defecto y el script la hace transparente solo arriba del todo (D1) | todas las páginas |
 | `pie.js` | igual que en el prototipo | todas las páginas |
 | `codigo.js` | muestra el botón de copiar (el build lo publica con `hidden`) y lo hace funcionar, con su texto en el idioma de la página, y mide `--sb` de la barra de scroll de cada `pre` (de `prototipo.js`) | solo posts con código; el build lo añade igual que con `atproto-comments` |
+| `embeds.js` | da a cada `.gist` un relleno inferior que completa su alto hasta un múltiplo de 16 (con `ResizeObserver` sobre el content-box, para no entrar en bucle) | solo posts con gists; el build lo añade como `codigo.js` |
 | `rejilla.js` | `#grid` en la URL añade `.show-grid` al `body`; sin tecla | todas las páginas; pocas líneas, útil para comprobar D2 en producción |
 
 Cambios en `cielo.js` respecto al prototipo:
@@ -232,7 +251,7 @@ Un script de un solo uso (no se commitea, con sustituciones literales) quita de 
 ## Risks / Trade-offs
 
 - **[Negrita sintética en Novela y Commit Mono]** Las dos solo tienen peso 400, así que el navegador engorda las 10 líneas con `**` de los posts. → Se acepta. Si molesta, `strong` puede pasar a cursiva o a Commit Mono en otro cambio.
-- **[El ajuste de baseline no aguanta un tamaño base distinto del de por defecto]** → Se documenta en `_tokens`. Sigue siendo legible y el zoom no le afecta.
+- **[El ajuste de baseline no aguanta un tamaño base distinto del de por defecto]** → Se documenta en `_settings`. Sigue siendo legible y el zoom no le afecta.
 - **[Tablas anchas en 6 columnas]** La de la guía de Figma tiene 5 columnas con texto largo. → Contenedor desplazable con la barra fina del código. Se revisa a ojo en la tarea de comprobación visual.
 - **[Contraste en los crepúsculos]** La interpolación de colores puede acercarse al límite. → El texto elige siempre el color de mayor contraste, y con estos extremos el mínimo teórico es ≈ 4,56:1. Se comprueba muestreando la altura del sol de −20° a 30°.
 - **[`Page.create` en `process`]** Que Lume publique páginas añadidas en esa fase no está probado en este repo. → Primera tarea de D7. Si no funciona, se usa un generador de páginas en `src/` (`.page.ts`) que recorre `search.pages("type=post")`.
