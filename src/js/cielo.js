@@ -133,16 +133,19 @@
     return new Date(guess - offset(new Date(guess - o1)));
   }
 
-  // Salida y puesta de la luna dentro del día local (muestreo cada 10 min)
-  function moonRiseSet(dayStart) {
+  // Próxima salida y próxima puesta de la luna desde `from` (muestreo cada 10 min).
+  // Algunos días la luna no sale o no se pone (cada día lo hace unos 50 min más
+  // tarde), así que no se buscan dentro del día sino hacia delante: en 48 h
+  // siempre hay una de cada.
+  function moonRiseSet(from) {
     const h0 = 0.133 / DEG;
     const step = 10 * 60 * 1000;
     let rise = null;
     let set = null;
-    let prevT = dayStart.getTime();
-    let prevA = SunCalc.getMoonPosition(dayStart, LOCATION.lat, LOCATION.lng).altitude - h0;
-    for (let i = 1; i <= 144; i++) {
-      const tt = dayStart.getTime() + i * step;
+    let prevT = from.getTime();
+    let prevA = SunCalc.getMoonPosition(from, LOCATION.lat, LOCATION.lng).altitude - h0;
+    for (let i = 1; i <= 288 && !(rise && set); i++) {
+      const tt = from.getTime() + i * step;
       const a = SunCalc.getMoonPosition(new Date(tt), LOCATION.lat, LOCATION.lng).altitude - h0;
       if (prevA < 0 && a >= 0 && !rise) rise = new Date(prevT + step * (-prevA / (a - prevA)));
       if (prevA >= 0 && a < 0 && !set) set = new Date(prevT + step * (prevA / (prevA - a)));
@@ -216,7 +219,7 @@
     const p = tzParts(date);
     const start = startOfDay(p.year, p.month, p.day);
     const times = SunCalc.getTimes(new Date(start.getTime() + 12 * 3600e3), lat, lng);
-    const mt = moonRiseSet(start);
+    const mt = moonRiseSet(date);
     const num = (v) => v.toLocaleString(T.locale, { maximumFractionDigits: 0 }).replace('-', '−');
     const label = (s) => s.padEnd(labelWidth);
     $('skySun').textContent = `${label(T.sun)} ↑ ${t(times.sunrise)}  ↓ ${t(times.sunset)}  ${num(sunAlt)}°`;

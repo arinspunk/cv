@@ -128,6 +128,7 @@ Cambios en `cielo.js` respecto al prototipo:
 - Lee `document.documentElement.lang` y toma de un diccionario interno los textos de sol, luna y fases, y el formato de hora.
 - Al arrancar, quita `hidden` de `.sky__info`. Sin JS, el panel sigue oculto y los astros quedan bajo el horizonte (`--alt` por defecto −1), con los colores de noche del CSS.
 - Se actualiza cada 30 s.
+- La luna muestra su próxima salida y su próxima puesta desde ahora (búsqueda de 48 h), no las del día: algunos días no sale o no se pone y el panel enseñaba `--:--`. El sol sigue con las de ese día.
 
 **Movimiento reducido**: lo resuelve el CSS. Bajo `prefers-reduced-motion: reduce`, `_motion` pone a `none` las transiciones de `body`, `.sky__body`, `.moon-*`, `.site-header`, `.site-footer` y `.sky__info`. El JS no cambia.
 

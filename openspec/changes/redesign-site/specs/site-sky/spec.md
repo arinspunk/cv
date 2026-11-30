@@ -48,11 +48,15 @@ El color de fondo de la página SHALL depender de la altura del sol (noche, crep
 - **THEN** el contraste entre el texto del cuerpo y el fondo es de al menos 4,5:1
 
 ### Requirement: Panel de hora y lugar
-El cielo SHALL mostrar abajo a la izquierda la hora local de Vitoria-Gasteiz y el nombre del lugar, y un botón «[+]» que despliega la salida, la puesta y la altura del sol y de la luna y la fase lunar. El panel SHALL ocultarse mientras el pie está en pantalla.
+El cielo SHALL mostrar abajo a la izquierda la hora local de Vitoria-Gasteiz y el nombre del lugar, y un botón «[+]» que despliega la salida y la puesta del sol de ese día, la próxima salida y la próxima puesta de la luna (algunos días la luna no sale o no se pone), la altura de ambos y la fase lunar. El panel SHALL ocultarse mientras el pie está en pantalla.
 
 #### Scenario: Desplegar detalles
 - **WHEN** el lector pulsa «[+]»
 - **THEN** aparecen los detalles, el botón pasa a «[−]» y su `aria-expanded` vale `true`
+
+#### Scenario: Día sin salida de la luna
+- **WHEN** se despliegan los detalles con `?t=2026-11-30T16:00`, un día en que la luna no sale
+- **THEN** la luna muestra su próxima salida (`↑ 00:14`, del día siguiente) y su próxima puesta, nunca `--:--`
 
 #### Scenario: Pie a la vista
 - **WHEN** el pie de la página entra en pantalla
