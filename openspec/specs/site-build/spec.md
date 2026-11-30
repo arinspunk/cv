@@ -34,11 +34,15 @@ Los recursos estáticos públicos SHALL copiarse a la salida en sus rutas actual
 
 #### Scenario: Recurso estático disponible
 - **WHEN** se genera el sitio
-- **THEN** `img/icons/site.webmanifest`, `fonts/sawtonbauhaus-thin-webfont.woff2` y `js/application.min.js` existen en la salida con contenido idéntico al del repositorio
+- **THEN** `img/icons/site.webmanifest`, `fonts/commit-mono-latin-400-normal.woff2`, `fonts/novela-regular-webfont.woff2` y `js/cielo.js` existen en la salida con contenido idéntico al del repositorio
+
+#### Scenario: Recursos del diseño anterior retirados
+- **WHEN** se genera el sitio
+- **THEN** la salida no contiene las fuentes Sawton, `js/application.js`, `js/application.min.js` ni `js/markdown-converter.js`
 
 #### Scenario: Ficheros internos no publicados
 - **WHEN** se genera el sitio
-- **THEN** la salida no contiene `openspec/`, `scss/`, `.cursor/`, `.claude/`, `README.md`, `tokens.json` ni ficheros `.psd`
+- **THEN** la salida no contiene `openspec/`, `scss/`, `drafts/`, `.cursor/`, `.claude/`, `README.md`, `tokens.json` ni ficheros `.psd`
 
 #### Scenario: Recursos del web component
 - **WHEN** se genera el sitio
@@ -64,10 +68,3 @@ Netlify SHALL construir el sitio con el comando de build y publicar únicamente 
 #### Scenario: Deploy preview
 - **WHEN** se abre una pull request
 - **THEN** Netlify publica una vista previa con el sitio generado desde esa rama
-
-### Requirement: Equivalencia con el sitio anterior
-El HTML generado para las páginas migradas SHALL ser equivalente al publicado antes de la migración, salvo en las diferencias declaradas como esperadas.
-
-#### Scenario: Comparación sin regresiones
-- **WHEN** se compara cada página generada con su versión anterior, normalizando espacios en blanco
-- **THEN** las únicas diferencias son las de la lista de diferencias esperadas
