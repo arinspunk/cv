@@ -185,6 +185,7 @@ Se reescribe el `site.process` de `_config.ts`. Sigue siendo idempotente y actú
 2. **Figuras**:
    - Un `p` cuyo único hijo es un `img` se sustituye por `figure > img`. Esto sustituye al desenvolvimiento actual.
    - Cada `figure` con un `img` recibe `style="--ratio: W / H"`, con las dimensiones del fichero.
+   - En el CSS, `var(--ratio)` va entre paréntesis (`100cqi / (var(--ratio))`): sin ellos la sustitución da `100cqi / W / H`, el alto redondea a 0 y la imagen no se ve.
    - `src` se resuelve contra la URL de la página y se lee de `src/`.
    - Todo `img` recibe `loading="lazy"`.
    - Si el fichero no existe o su formato no se reconoce, el build falla con el post y la ruta.
