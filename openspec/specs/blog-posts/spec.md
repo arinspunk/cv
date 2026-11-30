@@ -18,49 +18,69 @@ Un post SHALL poder escribirse como un fichero Markdown con front matter que dec
 - **THEN** el build falla e indica el fichero afectado
 
 ### Requirement: Cabecera del post generada
-La cabecera del post SHALL generarse a partir de `title` y `date`: el título como `h1` y, debajo, la fecha de publicación precedida de un texto fijo por idioma. El cuerpo no repite ninguno de los dos.
+La cabecera del post SHALL generarse a partir de `title`, `date` y las traducciones del post: el título como `h1` y, debajo, en líneas de texto pequeño, la fecha de publicación en formato `DD MM AAAA`, los otros idiomas en los que se puede leer (ver `site-i18n`) y el enlace a la versión Markdown. El cuerpo no repite ninguno de ellos.
 
 #### Scenario: Título en la cabecera
 - **WHEN** se genera un post con `title`
-- **THEN** la página muestra ese título como `h1.h1--blog` dentro del bloque de cabecera del post
+- **THEN** la página muestra ese título como único `h1`, antes del cuerpo
 
 #### Scenario: Fecha en la cabecera
 - **WHEN** se genera un post con `date: 2025-10-13`
-- **THEN** bajo el título aparece `<time datetime="2025-10-13">` con la fecha en formato largo del idioma del post
-- **AND** va precedida de "Publicado el" (es), "Published on" (en) o "Publicado a" (pt)
+- **THEN** bajo el título aparece `<time datetime="2025-10-13">13 10 2025</time>`, sin texto delante
 
 ### Requirement: Enlace de descarga en Markdown
-Todo post SHALL incluir el enlace "descárgaselo como markdown" con el texto en el idioma del post y el marcado que espera el script del sitio.
+Todo post SHALL publicarse también como fichero Markdown en su misma ruta con extensión `.md`, y su cabecera SHALL enlazarlo con el texto «versión markdown» (es), «markdown version» (en) o «versão markdown» (pt). El fichero contiene el título como `#` y el cuerpo tal como está en la fuente, sin front matter.
 
 #### Scenario: Descarga disponible
-- **WHEN** se abre un post en cualquier idioma
-- **THEN** aparece el enlace con id `downloadMarkdown` y al pulsarlo se descarga el post en Markdown
+- **WHEN** se genera el post con `url: /blog/oneshot-vs-dialogo.html`
+- **THEN** existe `/blog/oneshot-vs-dialogo.md`, que empieza por `# ¿One-shot prompting? Prefiero conversar con mi IA` y sigue con el cuerpo Markdown del post
+- **AND** la cabecera del post enlaza a esa URL
+
+#### Scenario: Sin JavaScript
+- **WHEN** el lector abre el enlace con JavaScript desactivado
+- **THEN** obtiene el fichero Markdown
+
+#### Scenario: Tipo de contenido
+- **WHEN** se sirve un `.md` publicado
+- **THEN** se envía como `text/markdown; charset=utf-8`
 
 ### Requirement: Bloques de código con botón de copiar
-Todo bloque de código de un post SHALL renderizarse como bloque desplazable con botón de copiar, sin marcado especial en el Markdown.
+Todo bloque de código de un post SHALL renderizarse como una caja con una cabecera, que muestra el lenguaje del bloque si lo declara y un botón para copiar, y el código desplazable en horizontal, sin marcado especial en el Markdown.
 
 #### Scenario: Bloque cercado en Markdown
-- **WHEN** un post contiene un bloque de código cercado con ```
-- **THEN** se genera `pre.c-post__prompt.c-post__prompt--scroll` con un `button.c-post__copy-btn` y un `code.c-post__prompt-code` con el contenido
+- **WHEN** un post contiene un bloque cercado con ```` ```html ````
+- **THEN** se genera una caja cuya cabecera muestra «html» y un `button` de copiar, seguida de un `pre` con un `code` que contiene el código
+
+#### Scenario: Bloque cercado sin lenguaje
+- **WHEN** un post contiene un bloque cercado con ```` ``` ```` sin lenguaje
+- **THEN** la cabecera solo muestra el botón de copiar
 
 #### Scenario: Etiqueta accesible por idioma
 - **WHEN** el post está en inglés
-- **THEN** el botón tiene `aria-label="Copy code"`; en español y portugués, `aria-label="Copiar código"`
+- **THEN** el botón dice «copy» y ese es su nombre accesible; en español y portugués, «copiar»
+
+#### Scenario: Sin JavaScript
+- **WHEN** se abre un post con código con JavaScript desactivado
+- **THEN** la caja muestra el lenguaje y el código, pero no el botón de copiar
 
 #### Scenario: Copiar contenido
 - **WHEN** el lector pulsa el botón de copiar
-- **THEN** el contenido del bloque se copia al portapapeles y se muestra la confirmación en el idioma del post
+- **THEN** el contenido del bloque se copia al portapapeles y el botón dice durante unos segundos «copied» (en) o «copiado» (es, pt)
 
 ### Requirement: Imágenes del cuerpo
-Las imágenes Markdown del cuerpo SHALL renderizarse con la clase `c-post__body-img` y carga diferida, conservando el texto alternativo.
+Toda imagen del cuerpo SHALL publicarse dentro de un `figure`, con carga diferida, su texto alternativo y la proporción real del fichero, para que el build fije su alto a la baseline sin esperar a que cargue.
 
 #### Scenario: Imagen en Markdown
-- **WHEN** un post contiene `![Theodore pensando](/img/x.jpg)`
-- **THEN** se genera un `img` con clase `c-post__body-img`, `loading="lazy"` y `alt="Theodore pensando"`
+- **WHEN** un post contiene `![Theodore pensando](/img/x.jpg)` en su propio párrafo
+- **THEN** se genera un `figure` con un `img` que tiene `loading="lazy"`, `alt="Theodore pensando"` y la proporción ancho/alto de `/img/x.jpg` declarada en el `figure`
 
 #### Scenario: Imagen dentro de una figura del sitio
-- **WHEN** un `img` está dentro de un `figure.c-post__body-img`
-- **THEN** el `img` no recibe la clase `c-post__body-img` (ya la tiene el `figure`)
+- **WHEN** un post contiene un `figure` en HTML con un `img` y un `figcaption`
+- **THEN** el `figure` recibe la proporción de su imagen y el pie se muestra debajo, en texto pequeño
+
+#### Scenario: Imagen que no existe
+- **WHEN** una imagen del cuerpo apunta a un fichero de `src/` que no existe o cuyo formato no es PNG, JPEG, GIF ni WebP
+- **THEN** el build falla e indica el post y la imagen
 
 ### Requirement: Enlaces externos
 Los enlaces del cuerpo a otros dominios SHALL abrirse en una pestaña nueva con `rel="noopener"`; los enlaces internos no cambian. El título opcional del enlace se conserva.
@@ -74,7 +94,11 @@ Los enlaces del cuerpo a otros dominios SHALL abrirse en una pestaña nueva con 
 - **THEN** el enlace no recibe `target="_blank"`
 
 ### Requirement: Tablas y encabezados
-Las tablas del cuerpo SHALL llevar la clase `c-post__table` y los encabezados de sección SHALL tener un `id` derivado de su texto, para poder enlazarlos.
+Las tablas del cuerpo SHALL publicarse dentro de un contenedor que se desplaza en horizontal cuando la tabla no cabe, con el estilo de líneas finas del sitio, y los encabezados de sección SHALL tener un `id` derivado de su texto, para poder enlazarlos.
+
+#### Scenario: Tabla ancha
+- **WHEN** un post contiene una tabla de cinco columnas más ancha que la columna de texto
+- **THEN** la tabla se desplaza dentro de su contenedor y la página no se desplaza en horizontal
 
 #### Scenario: Encabezado enlazable
 - **WHEN** un post contiene `### Dev Mode MCP Server`
@@ -84,8 +108,8 @@ Las tablas del cuerpo SHALL llevar la clase `c-post__table` y los encabezados de
 Un post SHALL poder incluir HTML en línea (p. ej. embeds de CodePen o `figure` con `figcaption`) y añadir clases, un `id` o atributos a un elemento con la sintaxis de atributos (`{.clase}`, `{#id}`, `{width=655}`); todo ello se publica tal cual.
 
 #### Scenario: Embed en línea
-- **WHEN** un post contiene un `iframe` con clase `c-post__body-iframe`
-- **THEN** la página publicada contiene ese iframe sin alterar
+- **WHEN** un post contiene un `iframe` de CodePen
+- **THEN** la página publicada contiene ese iframe con sus atributos, a todo el ancho de la columna de texto
 
 #### Scenario: Atributos en una imagen
 - **WHEN** un post contiene `![Theodore pensando](/img/x.jpg){width=655}`
@@ -119,24 +143,20 @@ Cada idioma SHALL tener su índice del blog con todos los posts de ese idioma, o
 - **THEN** aparece el primero en `en/blog.html` si es el más reciente, con su fecha y título
 - **AND** no aparece en los índices de los otros idiomas
 
-### Requirement: Posts antiguos migrados
-Los 48 posts existentes SHALL tener su fuente en Markdown y conservar su contenido y presentación. Solo lo que Markdown no expresa (epígrafes, embeds, scripts de terceros, separadores, notas) queda como HTML en línea, sin las clases que añade el build. Los elementos estándar cuyo marcado estaba incompleto (bloques de código sin botón, encabezados sin `id`, enlaces externos sin `target`, tablas sin clase) lo completan, y las fechas inconsistentes se corrigen.
-
-#### Scenario: Post antiguo
-- **WHEN** se genera un post migrado
-- **THEN** su cuerpo es equivalente al publicado antes de la migración a Lume (etiqueta `pre-lume`), salvo las diferencias esperadas
+### Requirement: Posts antiguos en Markdown
+Los 48 posts existentes SHALL tener su fuente en Markdown y conservar su contenido. Solo lo que Markdown no expresa (epígrafes, embeds, scripts de terceros, separadores, notas) queda como HTML en línea, sin clases de presentación. Las fechas inconsistentes se corrigen.
 
 #### Scenario: Fuente en Markdown
 - **WHEN** se revisa `src/posts/`
 - **THEN** cada post existente es un fichero `<lang>.md` y no queda ningún `<lang>.html` de post
 
-#### Scenario: Sin marcado de componentes en la fuente
+#### Scenario: Sin clases de presentación en la fuente
 - **WHEN** se busca en los `.md` de los posts
-- **THEN** no aparecen `c-post__prompt`, `c-post__prompt-code`, `c-post__copy-btn` ni `c-post__body-img` en imágenes Markdown, ni el SVG del botón de copiar
+- **THEN** no aparecen clases que empiecen por `c-post__`, ni `figure-img`, ni el SVG del botón de copiar
 
-#### Scenario: Misma salida que antes de pasar a Markdown
-- **WHEN** se compara el sitio generado tras la migración con el generado justo antes, a partir de los `.html`
-- **THEN** no hay diferencias en ninguna página, salvo las declaradas una a una en el diseño del cambio
+#### Scenario: Contenido conservado
+- **WHEN** se compara el texto, los enlaces, las imágenes y los embeds de cada post publicado antes y después del rediseño
+- **THEN** son los mismos
 
 #### Scenario: Fecha común a las traducciones
 - **WHEN** se migra un post con tres traducciones
