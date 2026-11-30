@@ -136,6 +136,11 @@ site.process([".html"], (pages) => {
         pre.append(code);
       }
       code.classList.add("c-post__prompt-code");
+      // Markdown termina el contenido de un bloque cercado con un salto de línea
+      const last = code.lastChild;
+      if (last?.nodeType === 3 && last.textContent!.endsWith("\n")) {
+        last.textContent = last.textContent!.slice(0, -1);
+      }
       if (!pre.querySelector(":scope > button.c-post__copy-btn")) {
         const button = document.createElement("button");
         button.className = "c-post__copy-btn";
@@ -143,6 +148,12 @@ site.process([".html"], (pages) => {
         button.innerHTML = copyButtonSvg;
         pre.prepend(button);
       }
+    }
+
+    // Imagen sola en un párrafo (Markdown la envuelve en `<p>`): sin el `<p>`
+    for (const p of body.querySelectorAll("p")) {
+      const nodes = [...p.childNodes].filter((n) => n.nodeType !== 3 || n.textContent!.trim());
+      if (nodes.length === 1 && nodes[0].nodeName === "IMG") p.replaceWith(...p.childNodes);
     }
 
     // Imágenes, salvo las que están en una figura que ya lleva la clase
