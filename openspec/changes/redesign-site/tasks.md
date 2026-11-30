@@ -53,7 +53,7 @@
 - [x] 10.2 Revisar con `#grid` en Chrome a 1440 px un post en Novela con imagen, código, lista, cita y tabla (`guia-integrar-figma-con-ia`), un post con epígrafe (`impresoras-3d-muerte-simetria`), `resarcimiento`, `atproto-comments`, un índice y el CV, además de una página más corta que la ventana (o la ventana muy alta); verificar que todas las líneas base caen en la rejilla (±1 px), incluido el pie salvo en los posts con `atproto-comments`, y que el texto ocupa las columnas 6–11 (comprobado en Chrome sin interfaz con un medidor de línea base sobre las 54 páginas: 51 sin desvíos; los 3 `atproto-comments` solo en el pie, la excepción aceptada)
 - [x] 10.3 Revisar los mismos posts a 400 px de ancho; verificar que no hay desplazamiento horizontal de la página, que el cielo no se muestra y que el código y la tabla se desplazan dentro de su caja
 - [ ] 10.4 Comprobar en el navegador que los embeds de CodePen y los gists cargan, que los comentarios de `atproto-comments` se muestran legibles con los colores del sitio, y que la cabecera se oculta al bajar, reaparece al subir y se muestra al tabular hasta ella
-- [ ] 10.5 Validar el cambio con `openspec validate redesign-site --strict`; hacer los commits en la rama y abrir el PR; verificar en la deploy preview de Netlify que `curl -I` de un `.md` devuelve `content-type: text/markdown; charset=utf-8` y que las URLs de `site-build` siguen respondiendo 200
+- [x] 10.5 Validar el cambio con `openspec validate redesign-site --strict`; hacer los commits en la rama y abrir el PR; verificar en la deploy preview de Netlify que `curl -I` de un `.md` devuelve `content-type: text/markdown; charset=utf-8` y que las URLs de `site-build` siguen respondiendo 200
 
 ## Workflow follow-up
 
