@@ -34,6 +34,9 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
+// Lo subrayado pierde el subrayado en el hover (y lo que no lo está, lo gana:
+// cabecera, pie e índice)
+a:hover { text-decoration: none; }
 
 em, i, cite { font-style: italic; }
 

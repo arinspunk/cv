@@ -27,6 +27,7 @@
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
+.code__copy:hover { text-decoration: none; }
 .code pre {
   font: inherit;
   line-height: var(--line);

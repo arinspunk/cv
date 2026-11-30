@@ -21,6 +21,7 @@
 .site-header a { text-decoration: none; }
 .site-header a:hover,
 .site-header a[aria-current] { text-decoration: underline; }
+.site-header a[aria-current]:hover { text-decoration: none; }
 .site-header .logo  { grid-column: 1 / 6; }
 .site-header nav    { grid-column: 6 / 12; }
 .site-header nav a  { margin-right: 2ch; }
