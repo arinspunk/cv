@@ -19,6 +19,7 @@
   grid-column: 6 / 12;
   display: flex;
   gap: 2ch;
+  padding: 0;                        // sin la sangría general de las listas
   list-style: none;
 }
 .site-footer a { text-decoration: none; }
