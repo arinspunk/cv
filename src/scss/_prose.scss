@@ -61,7 +61,12 @@ hr {
   border: 0;
 }
 
-// Comentarios del AT Protocol con los colores y la fuente del sitio
+// Comentarios del AT Protocol con los colores y la fuente del sitio.
+// Cabecera, botones y pie en Commit Mono a 14 px; el texto de cada comentario
+// en Novela a 18 px. Todo en líneas de 32 px y bloques múltiplos de 16, para
+// que el componente y lo que le sigue caigan en la baseline. Los selectores
+// llevan `.content atproto-comments` delante para pesar más que el CSS del
+// componente (/vendor/atproto-comments.css), que se carga después.
 .content atproto-comments {
   --atproto-font-family: var(--font-mono);
   --atproto-font-size: var(--fs-small);
@@ -69,6 +74,38 @@ hr {
   --atproto-color-muted: var(--muted);
   --atproto-color-border: var(--muted);
   --atproto-color-surface: transparent;
+  --atproto-avatar-size: var(--line);      // 32 px: una línea
   --atproto-avatar-bg: var(--muted);
   --atproto-avatar-color: var(--bg);
+}
+// Los ajustes de línea base del cuerpo (.content p, .content li) no valen aquí
+.content atproto-comments p,
+.content atproto-comments li { top: 0; }
+
+.content atproto-comments .atproto-reply { line-height: var(--line); }
+.content atproto-comments .atproto-reply__content { margin-bottom: var(--bl); } // 16 entre comentarios
+.content atproto-comments .atproto-reply__header {
+  line-height: var(--line);
+  position: relative;
+  top: var(--nudge-atproto-meta);
+}
+.content atproto-comments .atproto-reply__text {
+  margin: 0;
+  font-family: "Novela", Georgia, serif;
+  font-size: var(--fs-body);               // 18 px
+  line-height: var(--line);
+  position: relative;
+  top: var(--nudge-atproto-text);
+}
+.content atproto-comments .atproto-app-action,
+.content atproto-comments .atproto-reply__more { margin-top: 0; }
+.content atproto-comments .atproto-app-btn,
+.content atproto-comments .atproto-reply__more {
+  display: block;
+  line-height: var(--line);
+  position: relative;
+  top: var(--nudge-atproto-meta);
+}
+.content atproto-comments .atproto-app-btn--xl {
+  font-size: var(--fs-small);              // «Comentar», como el resto: 14 px
 }

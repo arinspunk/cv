@@ -62,7 +62,7 @@ Del prototipo solo se descartan los estilos de `.hints`. Lo demás pasa tal cual
 - **`iframe`**: a todo el ancho, con alto múltiplo de 16.
 - **`strong`**: negrita sintética (ver Riesgos).
 - **Menos de 900 px**: el pie baja a 14 px (a 18, «LinkedIn GitHub» no cabe en dos de las cuatro columnas y la página se desplazaba en horizontal, también en el prototipo). Las palabras largas del texto y el código en línea se parten (`overflow-wrap`), para que una AT URI no ensanche la columna.
-- **`atproto-comments`**: sus variables apuntan a `--ink`, `--muted` y `--font-mono`.
+- **`atproto-comments`**: sus variables apuntan a `--ink`, `--muted` y `--font-mono`, con el avatar de 32 px. Cabecera y botones en Commit a 14 px y el texto de cada comentario en Novela a 18 px, todo en líneas de 32 px. Se quitan los márgenes de 4 y 12 px del componente (12 → 16 entre comentarios) y no se le aplican los ajustes de `.content p` y `.content li`; sus estilos tienen sus propios ajustes (`--nudge-atproto-meta`, −5 px a 14; `--nudge-atproto-text`, −6 px a 18). Los selectores llevan `.content atproto-comments` delante para ganar al CSS del componente, que se carga después.
 
 *Alternativa descartada*: mantener ITCSS/BEM con los nombres antiguos. El prototipo ya trae su propio sistema de nombres (`site-header`, `content`, `prose`, `code`, `sky`…) y traducirlo no aporta nada.
 
@@ -97,7 +97,7 @@ El alto mínimo de `.layout` no se redondea a 16 directamente: el contenido norm
 - Medir en el navegador en producción: añade JS, provoca un salto al cargar las fuentes y la decisión ya está tomada.
 - `text-box-trim`: soporte insuficiente.
 
-Que el valor sea constante exige que todo lo que va en el flujo mida un múltiplo de 16: textos, imágenes (D6), código, tablas (D1), iframes y el alto mínimo de `.layout` (D1). Los gists de GitHub (dos en cada versión del post de Frontity) tienen un alto que decide GitHub: `embeds.js` les añade un relleno inferior hasta el siguiente múltiplo de 16 (D4). La única excepción que queda es `atproto-comments`, cuyo alto decide el componente: en esos tres posts, el pie puede quedar fuera de la rejilla. Se acepta (spec `site-design`).
+Que el valor sea constante exige que todo lo que va en el flujo mida un múltiplo de 16: textos, imágenes (D6), código, tablas (D1), iframes, comentarios del AT Protocol (D1) y el alto mínimo de `.layout` (D1). Los gists de GitHub (dos en cada versión del post de Frontity) tienen un alto que decide GitHub: `embeds.js` les añade un relleno inferior hasta el siguiente múltiplo de 16 (D4). No queda ninguna excepción.
 
 El ajuste es exacto con el tamaño de letra por defecto. El zoom no le afecta, porque escala todo por igual. Si el lector cambia el tamaño base del navegador, se desvía desde el primer bloque, porque la cabecera mide 52 px fijos mientras la rejilla está en `rem`; el texto sigue siendo legible. Se documenta así en `_settings`.
 
@@ -258,7 +258,7 @@ Un script de un solo uso (no se commitea, con sustituciones literales) quita de 
 - **[Contraste en los crepúsculos]** La interpolación de colores puede acercarse al límite. → El texto elige siempre el color de mayor contraste, y con estos extremos el mínimo teórico es ≈ 4,56:1. Se comprueba muestreando la altura del sol de −20° a 30°.
 - **[`Page.create` en `process`]** Que Lume publique páginas añadidas en esa fase no está probado en este repo. → Primera tarea de D7. Si no funciona, se usa un generador de páginas en `src/` (`.page.ts`) que recorre `search.pages("type=post")`.
 - **[Primera carga sin fuentes]** Con `font-display: swap`, el texto salta al cargar Novela y deja de estar en la baseline un instante. → Precarga (D3). Se acepta el salto.
-- **[Comentarios AT Protocol]** Su CSS puede no encajar con la baseline, y su alto, que depende del número de comentarios, puede sacar el pie de la rejilla. → Solo se ajustan colores y fuente con sus variables; la baseline dentro del componente y la del pie de esos posts quedan fuera de alcance (D2).
+- **[Comentarios AT Protocol]** Los estilos dependen de las clases del componente en la versión fijada (2.0.0); si una versión nueva cambia su marcado, los comentarios pueden salir de la rejilla. → Al subir de versión, repetir la comprobación con `#grid` en los tres posts.
 
 ## Migration Plan
 
