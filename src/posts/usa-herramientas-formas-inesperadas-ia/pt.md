@@ -14,7 +14,7 @@ No outro dia, enquanto testava [o MCP que desenvolvi para integrar o Figma com o
  —Diz-lhe para desenhar um monstro zangado.\
  Pedi ao Claude e ele desenhou um.
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../../img/monstruo.png" alt="Um monstro zangado desenhado por uma IA no Figma" width="768" loading="lazy">
 					<figcaption>Monstro zangado desenhado com Figma por Claude Sonnet 3.7</figcaption>
 				</figure>
@@ -23,7 +23,7 @@ No outro dia, enquanto testava [o MCP que desenvolvi para integrar o Figma com o
 
 Hoje, a trabalhar com o Figma + Cursor, lembrei-me da minha filha e pedi-lhe ao agente que desenhasse um dragão.
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../../img/dragon-og.png" alt="Um dragão a cuspir fogo desenhado por uma IA no Figma" width="768" loading="lazy">
 					<figcaption>Dragão encantador desenhado com Figma por Claude Sonnet 4</figcaption>
 				</figure>

@@ -18,13 +18,16 @@ Un párrafo con un enlace externo a [Cursor](https://cursor.com "Página oficial
 Usa {{ variable }} y {{ otra |> filtro }} sin que se interpreten.
 ```
 
+```html
+<atproto-comments thread-uri="at://did:plc:xxxx/app.bsky.feed.post/yyyy"></atproto-comments>
+```
+
 | Herramienta | Uso |
 |---|---|
 | Figma MCP | Leer diseños |
 
 Un párrafo con una clase puntual.
-{.c-post__body-highlight}
 
-<iframe class="c-post__body-iframe" height="300" src="https://codepen.io/arinspunk/embed/preview/abcdef" title="Embed de prueba" loading="lazy"></iframe>
+<iframe height="300" src="https://codepen.io/arinspunk/embed/preview/abcdef" title="Embed de prueba" loading="lazy"></iframe>
 
 <atproto-comments thread-uri="at://did:plc:xxxx/app.bsky.feed.post/yyyy"></atproto-comments>

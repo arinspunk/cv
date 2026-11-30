@@ -8,7 +8,7 @@ image: /img/leiras-og.jpg
 date: 2026-10-19
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
           <img src="../../img/leiras.jpg" alt="Nubes, molinos y campos fotografiados desde el cielo" width="1200" loading="lazy">
           <figcaption>Atmósfera, molinos y campos (Thomas Richter)</figcaption>
         </figure>
@@ -62,7 +62,7 @@ En el fondo, la idea es muy parecida a la del RSS y los blogs: los datos son de 
 
 Si ya tienes cuenta en el AT Protocol, deja un comentario aquí abajo desde tu app favorita (Bluesky, Mu, Deer…) y lo verás aparecer. Si no tienes, [crea una cuenta en Eurosky](https://portal.eurosky.tech/create-account "Create your Eurosky account") y úsala en la app que quieras. ¡Bienvenida a las redes sociales abiertas!
 
-## Comentarios {.c-post__body-title}
+## Comentarios
 
 <atproto-comments thread-uri="at://did:plc:myufvpeutlocqv3tpnzsvwoe/app.bsky.feed.post/3mysat3y3wc2x" strings='{"comment":"Comentar","reply":"Responder","replyTo":"Responder a {name}","otherApp":"Otra app","invalidDomain":"Dominio no válido","error":"No se han podido cargar los comentarios.","viewMore":"Ver más respuestas","go":"Abrir","unknownAuthor":"Desconocido","commentIn":"Comentar en…","replyIn":"Responder a {name} en…","close":"Cerrar","lastUsed":"Última usada","now":"ahora","months":"mes"}'>
 </atproto-comments>

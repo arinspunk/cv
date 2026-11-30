@@ -8,7 +8,7 @@ image: /img/bicentennial-man-og.jpg
 date: 2025-10-13
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../../img/bicentennial-man.jpg" alt="Scene from Bicentennial Man: a man works on a laptop while two golden humanoid robots watch intently over his shoulders" width="768" loading="lazy">
 					<figcaption>Andrew, Galatea, and Rupert Burns working together</figcaption>
 				</figure>

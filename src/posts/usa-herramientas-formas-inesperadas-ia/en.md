@@ -14,7 +14,7 @@ The other day, while testing [the MCP I developed to integrate Figma with Claude
  "Tell it to draw an angry monster."\
  I asked Claude to do it, and it drew one.
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../../img/monstruo.png" alt="An angry monster drawn by an AI in Figma" width="768" loading="lazy">
 					<figcaption>Angry monster drawn with Figma by Claude Sonnet 3.7</figcaption>
 				</figure>
@@ -23,7 +23,7 @@ The other day, while testing [the MCP I developed to integrate Figma with Claude
 
 Today, whilst working with Figma + Cursor, I remembered my daughter and asked the agent to draw a dragon.
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
 					<img src="../../img/dragon-og.png" alt="A dragon breathing fire drawn by an AI in Figma" width="768" loading="lazy">
 					<figcaption>Lovely dragon drawn with Figma by Claude Sonnet 4</figcaption>
 				</figure>

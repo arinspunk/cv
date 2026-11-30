@@ -29,15 +29,11 @@ Equipas multidisciplinares que procuram reduzir o atrito na passagem de design p
 
 ## Ferramentas
 
-<div class="c-post__table">
-
 | Ferramenta | Funcionalidade | Uso recomendado | Equipa alvo | Ambiente de uso |
 | --- | --- | --- | --- | --- |
 | [API do Figma](#api-figma "API do Figma") | Análise de designs + geração de código | Integração do Figma em fluxos de trabalho de agentes de IA | Equipas de backend que desenvolvem fluxos de trabalho de agentes de IA | ADK, Crew AI, LangGraph, etc. |
 | [Dev Mode MCP Server](#dev-mode-mcp-server "Dev Mode MCP Server") | Análise de designs + geração de código | Geração de código a partir de designs no Figma | Equipas de frontend | Cursor, VS Code + Github Copilot, Windsurf, Claude Code, etc. |
 | [Claude Talk to Figma MCP](#claude-talk-to-figma-mcp "Claude Talk to Figma MCP") | Análise e modificação de designs | Testes de utilizadores (sintéticos), auditorias de acessibilidade e SEO, e modificação de designs | Equipas de UX/UI | Claude |
-
-</div>
 
 ### API do Figma {#api-figma}
 

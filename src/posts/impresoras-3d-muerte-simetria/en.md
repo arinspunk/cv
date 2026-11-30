@@ -20,7 +20,7 @@ date: 2024-02-12
 
 Our technology, from the earliest rudimentary tools, has been primarily subtractive. This means that to build an object, we remove material from an initial raw material until we achieve the desired shape.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/bifaces-pedra.gif" alt="Flint arrows">
 					<figcaption>Stone bifaces</figcaption>
 				</figure>
@@ -39,7 +39,7 @@ Symmetry is crucial when producing subtractive-shaped parts, as an object is eas
 
 So, why not continue designing symmetrical objects\[<a id="termo-1" href="#nota-1">1</a>\] and take advantage of the reduction/simplification in manufacturing? Because asymmetry opens a new door: designing/producing as nature does.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/raiz.jpeg" alt="Plant cells under a microscope">
 					<figcaption>
 						Lentil root growing on the International Space Station. <a href="https://www.esa.int/ESA_Multimedia/Images/2016/01/Plant_gravity" target="_blank" rel="noopener" title="Más info en el site de la ESA">ESA/Université Blaise Pascal</a>
@@ -50,7 +50,7 @@ In nature, nothing is truly symmetrical\[<a id="termo-2" href="#nota-2">2</a>\],
 
 That's why replicating symmetrical pieces with a 3D printer just because it's easier and cheaper is a mistake. To harness the full potential that this new technology offers, we must stop thinking as we did before and start designing as nature does—organically and asymmetrically.
 
-<figure class="figure-img">
+<figure>
 					<img src="../../img/cadeira-celular.jpeg" alt="Organic-Structured Sofa">
 					<figcaption>
 						3D printed soft seat by <a href="https://www.lilianvandaal.com/biomimicry-3d-printed-soft-seat" target="_blank" rel="noopener" title="la silla en la web de Lilian">Lilian van Daal</a>

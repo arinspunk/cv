@@ -8,7 +8,7 @@ image: /img/leiras-og.jpg
 date: 2026-10-19
 ---
 
-<figure class="c-post__body-img c-post__body-img--figure">
+<figure>
           <img src="../../img/leiras.jpg" alt="Clouds, wind turbines and fields photographed from the sky" width="1200" loading="lazy">
           <figcaption>Atmosphere, wind turbines and fields (Thomas Richter)</figcaption>
         </figure>
@@ -62,7 +62,7 @@ At heart, the idea is very similar to RSS and blogs: the data belongs to whoever
 
 If you already have an AT Protocol account, leave a comment down here from your favorite app (Bluesky, Mu, Deer…) and you'll see it show up. If you don't, [create an account on Eurosky](https://portal.eurosky.tech/create-account "Create your Eurosky account") and use it in whichever app you like. Welcome to open social networks!
 
-## Comments {.c-post__body-title}
+## Comments
 
 <atproto-comments thread-uri="at://did:plc:myufvpeutlocqv3tpnzsvwoe/app.bsky.feed.post/3mysat3y3wc2x">
 </atproto-comments>
