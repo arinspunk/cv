@@ -60,7 +60,7 @@ Del prototipo solo se descartan los estilos de `.hints`. Lo demás pasa tal cual
 - **`.layout`**: su alto mínimo se redondea a la rejilla (`min-height: round(down, 100vh - var(--header-h) * 2, var(--bl))`), para que el pie empiece en un múltiplo de 16 aunque la página sea más corta que la ventana.
 - **`.separator`**: una línea en blanco de 32 px con «* * *» centrado.
 - **`iframe`**: a todo el ancho, con alto múltiplo de 16.
-- **`strong`**: negrita sintética (ver Riesgos).
+- **`strong`**: peso 700; en Novela es su negrita real, en Commit Mono sintética (ver Riesgos).
 - **Menos de 900 px**: el pie baja a 14 px (a 18, «LinkedIn GitHub» no cabe en dos de las cuatro columnas y la página se desplazaba en horizontal, también en el prototipo). Las palabras largas del texto y el código en línea se parten (`overflow-wrap`), para que una AT URI no ensanche la columna.
 - **`atproto-comments`**: sus variables apuntan a `--ink`, `--muted` y `--font-mono`, con el avatar de 32 px. Cabecera y botones en Commit a 14 px y el texto de cada comentario en Novela a 18 px, todo en líneas de 32 px. Se quitan los márgenes de 4 y 12 px del componente (12 → 16 entre comentarios) y no se le aplican los ajustes de `.content p` y `.content li`; sus estilos tienen sus propios ajustes (`--nudge-atproto-meta`, −5 px a 14; `--nudge-atproto-text`, −6 px a 18). Los selectores llevan `.content atproto-comments` delante para ganar al CSS del componente, que se carga después.
 
@@ -103,7 +103,7 @@ El ajuste es exacto con el tamaño de letra por defecto. El zoom no le afecta, p
 
 ### D3. Fuentes autoalojadas y precargadas
 
-- **Commit Mono** (normal y cursiva) y **Novela** (woff2 y woff) se copian de `drafts/prototipo/fonts/` a `src/fonts/`, junto con `commit-mono-OFL.txt`.
+- **Commit Mono** (normal y cursiva, OFL) se copia de `drafts/prototipo/fonts/` a `src/fonts/` con `commit-mono-OFL.txt`. **Novela** viene del kit web completo del autor (`Novela-Complete-Webfont/`, fuera del repo por `.gitignore`): regular, cursiva, negrita y negrita cursiva, en woff2 y woff. Así las cursivas de los posts son reales y no las inclina el navegador; la negrita solo se descarga si una página la usa.
 - **Fuera**: Sawton y la petición a Google Fonts (Space Mono).
 - **Precarga**: en `<head>` se precarga Commit Mono normal en todas las páginas, y Novela en los posts y los índices, para reducir el salto de fuente en la baseline.
 
@@ -252,7 +252,7 @@ Un script de un solo uso (no se commitea, con sustituciones literales) quita de 
 
 ## Risks / Trade-offs
 
-- **[Negrita sintética en Novela y Commit Mono]** Las dos solo tienen peso 400, así que el navegador engorda las 10 líneas con `**` de los posts. → Se acepta. Si molesta, `strong` puede pasar a cursiva o a Commit Mono en otro cambio.
+- **[Negrita sintética en Commit Mono]** Commit Mono solo tiene peso 400, así que su negrita (p. ej. los autores de los comentarios) la engorda el navegador. → Se acepta. Novela tiene cursiva y negrita reales.
 - **[El ajuste de baseline no aguanta un tamaño base distinto del de por defecto]** → Se documenta en `_settings`. Sigue siendo legible y el zoom no le afecta.
 - **[Tablas anchas en 6 columnas]** La de la guía de Figma tiene 5 columnas con texto largo. → Contenedor desplazable con la barra fina del código. Se revisa a ojo en la tarea de comprobación visual.
 - **[Contraste en los crepúsculos]** La interpolación de colores puede acercarse al límite. → El texto elige siempre el color de mayor contraste, y con estos extremos el mínimo teórico es ≈ 4,56:1. Se comprueba muestreando la altura del sol de −20° a 30°.
