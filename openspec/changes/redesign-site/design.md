@@ -196,7 +196,7 @@ Se reescribe el `site.process` de `_config.ts`. Sigue siendo idempotente y actú
 4. **Enlaces externos, `id` de encabezados y `atproto-comments`**: sin cambios. Además se añade `codigo.js` si hay algún `.code`. Los enlaces externos (`target="_blank"` y `rel="noopener"`) se completan también en el CV, que hoy los lleva escritos a mano en sus 24 enlaces externos y los perdería al pasar a Markdown.
 5. **Clases `c-post__*`**: no se emite ninguna.
 
-Las figuras con `blockquote` (epígrafes) no llevan `img`, así que no reciben `--ratio`. Se estilan como cita con pie.
+Las figuras con `blockquote` (epígrafes) no llevan `img`, así que no reciben `--ratio`. Se estilan como cita con pie: el autor (`figcaption`) va con la fuente y el tamaño del cuerpo, alineado a la derecha y con raya, como `blockquote > footer` en el prototipo, no como pie de imagen.
 
 ### D7. Versión Markdown como página generada
 

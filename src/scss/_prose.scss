@@ -28,11 +28,17 @@ blockquote > * + * { margin-top: var(--line); }
 blockquote > footer { text-align: right; }
 blockquote > footer::before { content: "– "; }
 
-// Epígrafe: cita con su autor debajo, alineado a la derecha
+// Epígrafe: cita con su autor debajo, alineado a la derecha. El autor va con
+// la fuente y el tamaño del cuerpo (como `blockquote > footer` en el prototipo),
+// no como pie de imagen
 figure > blockquote + figcaption {
   margin-top: 0;
   text-align: right;
+  font-family: var(--font-body);
+  font-size: var(--fs-text);
+  line-height: var(--lh-body);
 }
+.content figure > blockquote + figcaption { top: var(--nudge-text); }
 figure > blockquote + figcaption::before { content: "– "; }
 
 // Separador: una línea en blanco con tres asteriscos centrados
