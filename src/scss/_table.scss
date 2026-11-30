@@ -1,0 +1,28 @@
+// Tablas: líneas finas blancas, Commit Mono a 14/32, filas de líneas enteras.
+// Las líneas no ocupan alto (box-shadow), para no salir de la rejilla.
+
+.table {
+  overflow-x: auto;                  // la tabla ancha se desplaza dentro de su caja
+}
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  padding: 0 1ch;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+.table th:first-child,
+.table td:first-child { padding-left: 0; }
+// Columnas de al menos 20 caracteres: una tabla con muchas columnas se desplaza
+// en vez de partirse en columnas estrechas
+.table th, .table td { min-width: 20ch; }

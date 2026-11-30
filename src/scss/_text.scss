@@ -1,0 +1,75 @@
+// Estilos de texto
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h2, h3, h4 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h3 { font-size: var(--fs-h3); }       // 21 px
+h4 { font-size: var(--fs-body); letter-spacing: 0; } // 18 px
+
+p {
+  text-wrap: pretty;                 // evita palabras sueltas en la última línea
+  hanging-punctuation: first;        // comilla inicial colgada (Safari)
+}
+
+small, .small, figcaption, .meta {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+em, i, cite { font-style: italic; }
+
+// Novela y Commit Mono solo tienen peso 400: la negrita la sintetiza el navegador
+strong, b { font-weight: 700; }
+
+// Títulos, código, texto pequeño, cabecera y pie: siempre Commit Mono
+h1, h2, h3, h4,
+small, .small, figcaption, .meta,
+code, kbd, samp, pre, .code,
+.site-header, .site-footer { font-family: var(--font-mono); }
+
+// Commit Mono se queda a 18 px aunque el cuerpo cambie de tamaño
+code, kbd, samp, .code, .site-header { font-size: var(--fs-body); }
+// Código en línea: dentro de un texto más pequeño, a su tamaño
+small code, .small code, figcaption code, .meta code { font-size: inherit; }
+
+// Ajuste fino de la línea base (D2). No afecta al flujo.
+.content p, .content li, .content dd, .content dt, .content blockquote footer {
+  position: relative; top: var(--nudge-text);
+}
+.content .meta, .content .small, .content figcaption, .content small, .content td, .content th {
+  position: relative; top: var(--nudge-small);
+}
+.content h1 { position: relative; top: var(--nudge-h1); }
+.content h2 { position: relative; top: var(--nudge-h2); }
+.content h3, .content h4 { position: relative; top: var(--nudge-h3); }
+// Lo que va dentro de un texto ya desplazado no se desplaza otra vez
+.content p small, .content li small, .content p .small,
+.content li p, .content li li, .content li dd, .content li dt { top: 0; }
+
+// Elementos en línea con otra fuente u otro tamaño (código en Novela, sup…):
+// sin interlineado propio, para que no agranden la línea y la saquen de la rejilla
+:not(pre) > code, kbd, samp, sup, sub, small { line-height: 0; }
+
+// Palabras y código en línea largos (URLs, AT URIs) se parten antes que
+// ensanchar la columna
+.prose { overflow-wrap: break-word; }
+:not(pre) > code { overflow-wrap: anywhere; }

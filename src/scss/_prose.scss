@@ -1,0 +1,74 @@
+// Espaciado vertical, listas y citas del contenido
+
+.prose > * + *   { margin-top: var(--line); }                 // 32 entre bloques
+.prose > h2,
+.prose > h3,
+.prose > h4      { margin-top: calc(var(--line) * 2); }       // 64 antes de un título
+.prose > h2 + *,
+.prose > h3 + *,
+.prose > h4 + *  { margin-top: var(--line); }                 // 32 después
+.prose li + li   { margin-top: 0; }                           // elementos de lista seguidos
+.prose li > * + * { margin-top: var(--line); }                // párrafos dentro de un elemento
+.prose .meta + .meta { margin-top: 0; }                       // metadatos seguidos, sin hueco
+
+// Listas: texto a 4ch, marcador colgado
+ul, ol {
+  padding-left: var(--indent);
+  list-style-position: outside;
+}
+ul { list-style-type: "• "; }
+ol { font-variant-numeric: tabular-nums; }
+li > ul, li > ol { margin-top: 0; }
+
+// Citas en bloque: sin comillas, sangría de 4ch, mismo estilo que el cuerpo
+blockquote {
+  padding-left: var(--indent);
+}
+blockquote > * + * { margin-top: var(--line); }
+blockquote > footer { text-align: right; }
+blockquote > footer::before { content: "– "; }
+
+// Epígrafe: cita con su autor debajo, alineado a la derecha
+figure > blockquote + figcaption {
+  margin-top: 0;
+  text-align: right;
+}
+figure > blockquote + figcaption::before { content: "– "; }
+
+// Separador: una línea en blanco con tres asteriscos centrados
+.separator {
+  display: block;
+  height: var(--line);
+  line-height: var(--line);
+  text-align: center;
+  font-family: var(--font-mono);
+}
+.separator::before { content: "* * *"; }
+.content .separator { position: relative; top: var(--nudge-text); }
+
+hr {
+  height: var(--line);
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  opacity: .4;
+}
+
+// Embeds (CodePen): a todo el ancho, con alto múltiplo de la baseline
+.prose iframe {
+  display: block;
+  width: 100%;
+  height: calc(var(--bl) * 19);      // 304 px (los embeds piden 300)
+  border: 0;
+}
+
+// Comentarios del AT Protocol con los colores y la fuente del sitio
+.content atproto-comments {
+  --atproto-font-family: var(--font-mono);
+  --atproto-font-size: var(--fs-small);
+  --atproto-color-text: var(--ink);
+  --atproto-color-muted: var(--muted);
+  --atproto-color-border: var(--muted);
+  --atproto-color-surface: transparent;
+  --atproto-avatar-bg: var(--muted);
+  --atproto-avatar-color: var(--bg);
+}

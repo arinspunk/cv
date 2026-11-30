@@ -1,0 +1,28 @@
+// Fuentes del propio sitio (D3). Commit Mono: OFL (fonts/commit-mono-OFL.txt).
+// Novela: licencia web del autor. Solo hay peso 400: las negritas son sintéticas.
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("/fonts/commit-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Commit Mono";
+  src: url("/fonts/commit-mono-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+// Novela solo tiene regular: las cursivas del cuerpo las inclina el navegador
+@font-face {
+  font-family: "Novela";
+  src: url("/fonts/novela-regular-webfont.woff2") format("woff2"),
+       url("/fonts/novela-regular-webfont.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

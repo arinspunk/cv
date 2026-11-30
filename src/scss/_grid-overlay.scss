@@ -1,0 +1,30 @@
+// Rejilla de comprobación: #grid en la URL (js/rejilla.js) añade .show-grid al body
+
+.show-grid,
+.show-grid .site-header,
+.show-grid .site-footer {
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(230, 0, 90, .35) 0 1px, transparent 1px var(--bl));
+}
+
+.cols-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  display: none;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.cols-overlay i { background: rgba(230, 0, 90, .10); }
+.cols-overlay i:nth-child(n+6):nth-child(-n+11) { background: rgba(230, 0, 90, .18); }
+.show-grid .cols-overlay { display: grid; }
+
+@media (max-width: 900px) {
+  .cols-overlay { --cols: 4; }
+  .cols-overlay i:nth-child(n+5) { display: none; }
+  .cols-overlay i { background: rgba(230, 0, 90, .12) !important; }
+}

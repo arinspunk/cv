@@ -1,0 +1,29 @@
+// Índice del blog: título (21 px) a la izquierda y fecha (14 px) a la derecha.
+// Cada fila ocupa líneas enteras de 32 px.
+
+.post-list { margin-top: calc(var(--line) * 2); }
+.post-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--gutter);
+  align-items: start;
+}
+.post-list__item + .post-list__item { margin-top: var(--line); }
+.post-list__title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--line);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.content .post-list__title { position: relative; top: var(--nudge-listTitle); }
+.content .post-list__date  { position: relative; top: var(--nudge-listDate); }
+.post-list__title a { text-decoration: none; }
+.post-list__title a:hover { text-decoration: underline; }
+.post-list__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: var(--line);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

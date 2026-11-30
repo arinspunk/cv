@@ -1,0 +1,33 @@
+// Pie: como la cabecera, 52 px, mismo grid y texto centrado. Copyright en la
+// columna 1, enlaces en la 6, como la navegación. Fondo transparente.
+
+.site-footer {
+  position: relative;
+  z-index: 26;                       // por encima del cielo (25)
+  height: var(--header-h);
+  padding-inline: max(var(--margin), calc((100% - var(--max)) / 2 + var(--margin)));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  font-size: var(--fs-body);
+  line-height: var(--line);
+  transition: color 1.5s linear;
+}
+.site-footer__copy  { grid-column: 1 / 6; }
+.site-footer__links {
+  grid-column: 6 / 12;
+  display: flex;
+  gap: 2ch;
+  list-style: none;
+}
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer > * { position: relative; top: var(--nudge-footer); }
+
+@media (max-width: 900px) {
+  // A 18 px, «LinkedIn GitHub» no cabe en dos de las cuatro columnas
+  .site-footer { --cols: 4; font-size: var(--fs-small); }
+  .site-footer__copy  { grid-column: 1 / 3; }
+  .site-footer__links { grid-column: 3 / 5; }
+}
